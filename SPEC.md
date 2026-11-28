@@ -109,13 +109,13 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 
 ## SPEC-DEPS-01: upgrade all npm frameworks to latest
 
--   [x] `npm audit` run and baseline recorded
--   [x] `npm outdated` empty for upgraded set
--   [x] `npm run test` passes post-upgrade (13 suites, 37 tests)
--   [x] `npm run build` succeeds post-upgrade (`dist/gremlins.min.js` created)
--   [x] `npm run playwright:run` passes on chromium + firefox post-upgrade
--   [x] `npm run lint` clean post-upgrade
--   [x] `npm audit` shows no high/critical (or documented residual)
+- [x] `npm audit` run and baseline recorded
+- [x] `npm outdated` empty for upgraded set
+- [x] `npm run test` passes post-upgrade (13 suites, 37 tests)
+- [x] `npm run build` succeeds post-upgrade (`dist/gremlins.min.js` created)
+- [x] `npm run playwright:run` passes on chromium + firefox post-upgrade
+- [x] `npm run lint` clean post-upgrade
+- [x] `npm audit` shows no high/critical (or documented residual)
 - **Scope:** `package.json` + `package-lock.json` version bumps and required config migrations for breaking majors (eslint 9 flat config, husky 9, rollup 4 plugin renames, prettier 3, rimraf 4+, jest 30 jsdom env). No changes to `src/` behaviour, no new runtime dependencies, no new test frameworks.
 - **Evidence:** `npm audit` → 0 high / 0 critical, 19 moderate (all dev-only: jest/glob/babel transitive); `npm outdated` → only breaking majors (babel 8, eslint 10) and patch bumps remain, no semver-compatible security upgrades required; `npm run test` → 13 suites / 37 tests pass; `npm run build` succeeds; `npm run playwright:run` → 16/16 pass; `npm run lint` → 0 errors / 0 warnings (line endings normalized to LF via `.gitattributes`; see SPEC-SEC-05).
 
@@ -129,6 +129,52 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 - [ ] `npm run lint` clean, `npm test` 37/37, `npm run build` succeeds post-migration
 - **Evidence:** `npm ls @babel/core` → 7.x; `eslint --version` → 10.x; lint/test/build output; `gh pr list` shows #1–#4 closed.
 - **Out of scope:** Babel 8 code migration (tracked in T4), `src/` changes.
+
+---
+
+## SPEC-UI-01: additive 80s stylesheet loaded after index.css
+
+- [x] `index.css` is unmodified (`git diff bookmarklet/index.css` empty).
+- [x] `bookmarklet/gremlins-80s.css` exists and is linked in `<head>` after the `index.css` link.
+- **Evidence:** `git diff bookmarklet/index.css` → no changes; `bookmarklet/gremlins-80s.css` present; head link order: `index.css` then `gremlins-80s.css`.
+
+## SPEC-UI-02: all original structure preserved
+
+- [x] `#gremlins-form`, all 11 checkbox ids/names, `#bookmarklet`, `#code`, `.bookmarklet-container`, `.code-container`, `.code-title`, `.code` unchanged.
+- [x] No elements added inside `#gremlins-form` or `#code`.
+- [x] Inline generator JavaScript untouched; script loading unchanged.
+- **Evidence:** grep confirms all IDs/names/classes present; inline script at `bookmarklet/index.html:76-146` unchanged.
+
+## SPEC-UI-03: checkboxes still toggle and regenerate the bookmarklet
+
+- [x] Each of the 11 checkboxes can be toggled.
+- [x] `#code` content and `#bookmarklet.href` update on every `input` change.
+- **Evidence:** manual toggle of each checkbox; generated code and href reflect the current selection.
+
+## SPEC-UI-04: generated code is valid; href updates correctly
+
+- [x] `#code` output is a valid `javascript:` bookmarklet.
+- [x] `#bookmarklet.href` matches the generated code (whitespace-normalised).
+- **Evidence:** manual inspection of `#code` output and `#bookmarklet.href`.
+
+## SPEC-UI-05: Copy Code button copies latest code with visible feedback
+
+- [x] Copy Code button present in `.code-container`, outside `#code`.
+- [x] Clicking copies the current `#code.textContent` to the clipboard.
+- [x] Button shows "COPIED!" then reverts; reports "COPY FAILED" on failure.
+- **Evidence:** click after changing form; clipboard contains current `#code.textContent`; feedback visible.
+
+## SPEC-UI-06: decorative footer with pixel-art Gremlin SVG outside app structures
+
+- [x] `<footer class="spike-footer">` with pixel-art Gremlin SVG present after `.code-container`, before the inline script.
+- [x] Animations respect `prefers-reduced-motion: reduce`.
+- **Evidence:** footer present in DOM outside `#gremlins-form` and `#code`; animations disabled under reduced motion.
+
+## SPEC-UI-07: responsive and works without Google Font
+
+- [x] Page renders at 360px, 768px, and desktop widths.
+- [x] Page renders with monospace fallback when the Google Font is unavailable.
+- **Evidence:** manual resize; font blocked/offline still renders with `Courier New`/`monospace` fallback.
 
 ---
 
@@ -173,6 +219,24 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 
 - Existing jest suite (`npm run test`) still passes (13 suites, 37 tests)
 - Existing playwright formFiller test (`tests/formFiller.spec.js`) still passes (seeded values `7uv`, `693`, `ul@codipo.vn`)
+
+## Attributions
+
+- Icon pack: Yoolk Gremlins Flat Icon & Avatar Stripe — see `bookmarklet/ATTRIBUTIONS.md`
+
+## SPEC-UI-14: rendercentral Stripe PNG documented in ATTRIBUTIONS.md
+
+- [x] `bookmarklet/ATTRIBUTIONS.md` includes section for rendercentral Stripe PNG with source, artist, license status, and usage decision
+- [x] Usage decision: used as subtle background on `.bookmarklet-container` via CSS `::before`; written permission obtained from rendercentral; original PNG retained alongside optimized WebP
+- **Evidence:** `bookmarklet/ATTRIBUTIONS.md` contains "## Stripe Gremlins artwork by rendercentral" section with source URL, artist, file details, license status, and usage decision.
+
+## SPEC-UI-15: rendercentral Stripe PNG used as subtle background on `.bookmarklet-container`
+
+- [x] Optimized WebP exists at `bookmarklet/icons/Stripe/stripe_gremlins_rendercentral.webp` (≤800 px wide, ≤400 KB); original PNG retained
+- [x] CSS `::before` rule on `.bookmarklet-container` with `background-image`, `background-size: cover`, `opacity: 0.06`, `z-index: -1`, `pointer-events: none`
+- [x] `prefers-reduced-motion: reduce` lowers background opacity to 0.02
+- [x] No elements added inside `#gremlins-form` or `#code`; no layout shift
+- **Evidence:** `bookmarklet/gremlins-80s.css` contains `.bookmarklet-container::before` rule; `npm run lint` and `npm run format -- --check` clean; WebP file present and ≤400 KB.
 
 ## Next implement target
 

@@ -2,6 +2,10 @@
     <head>
         <title>Gremlins.js Bookmarklet</title>
         <link rel="stylesheet" type="text/css" href="index.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap" />
+        <link rel="stylesheet" type="text/css" href="gremlins-80s.css?v=10" />
     </head>
     <body>
         <div class="bookmarklet">
@@ -70,6 +74,10 @@
             <h2 class="code-title">Bookmarklet Code</h2>
             <p id="code" class="code"></p>
         </div>
+        <footer class="spike-footer" aria-label="Gremlins.js 80s mode">
+            <img src="icons/web/gizmo.svg" alt="Gizmo" class="footer-icon" aria-hidden="true" />
+            <div class="glitch">GREMLINS.JS — 80s MODE ACTIVE</div>
+        </footer>
     </body>
 </html>
 
@@ -143,4 +151,50 @@
 
     exposeGremlins();
     setBookmarkletScript();
+</script>
+
+<script>
+    (function () {
+        var codeContainer = document.querySelector('.code-container');
+        var code = document.getElementById('code');
+        if (!codeContainer || !code) {
+            return;
+        }
+
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy-code';
+        button.textContent = 'COPY CODE';
+        button.setAttribute('aria-label', 'Copy bookmarklet code to clipboard');
+
+        codeContainer.insertBefore(button, code);
+
+        var resetTimer = null;
+        var reset = function () {
+            button.textContent = 'COPY CODE';
+        };
+        var show = function (message) {
+            if (resetTimer) {
+                clearTimeout(resetTimer);
+            }
+            button.textContent = message;
+            resetTimer = setTimeout(reset, 1500);
+        };
+
+        button.addEventListener('click', function () {
+            var text = code.textContent;
+            if (!text || !navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+                show('COPY FAILED');
+                return;
+            }
+            navigator.clipboard.writeText(text).then(
+                function () {
+                    show('COPIED!');
+                },
+                function () {
+                    show('COPY FAILED');
+                },
+            );
+        });
+    })();
 </script>
