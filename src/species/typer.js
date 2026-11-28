@@ -29,7 +29,7 @@ const getDefaultConfig = (randomizer, window) => {
         typeSignal.style.top = y + 'px';
         typeSignal.style.textAlign = 'center';
         typeSignal.style.paddingTop = '7px';
-        typeSignal.innerHTML = String.fromCharCode(key);
+        typeSignal.textContent = String.fromCharCode(key);
 
         const element = body.appendChild(typeSignal);
         setTimeout(() => {

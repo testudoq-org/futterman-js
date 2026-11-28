@@ -35,6 +35,10 @@ module.exports = [
         plugins: { prettier, import: importPlugin, jest },
         rules: {
             'prettier/prettier': 'error',
+            // Security-focused core rules (SPEC-SEC-05)
+            'no-eval': 'error',
+            'no-implied-eval': 'error',
+            'no-script-url': 'error',
         },
     },
     {

@@ -56,6 +56,11 @@ const getDefaultConfig = (randomizer, window) => {
         }, 50);
     };
 
+    // Security note: the clicker dispatches real (synthetic) mouse events at
+    // random coordinates, so it can trigger destructive actions on the page
+    // under test (form submit, delete, navigation, ...). Restrict the targets by
+    // supplying a `canClick` predicate in the user config, e.g.
+    // `canClick: (el) => !el.closest('form')`. See SECURITY.md.
     const defaultCanClick = () => {
         return true;
     };

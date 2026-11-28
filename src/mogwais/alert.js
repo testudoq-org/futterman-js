@@ -20,6 +20,11 @@ export default (userConfig) =>
     ({ logger, randomizer, window }) => {
         const config = { ...getDefaultConfig(randomizer), ...userConfig };
 
+        // Security note: this mogwai overrides window.alert/confirm/prompt so the
+        // native dialogs (which would otherwise block the monkey run) are
+        // neutralized and logged instead. This suppresses real security/browser
+        // dialogs for the duration of the attack; the originals are restored by
+        // alertMogwai.cleanUp(). See SECURITY.md.
         const alert = window.alert;
         const confirm = window.confirm;
         const prompt = window.prompt;

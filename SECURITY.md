@@ -1,0 +1,47 @@
+# Security Policy
+
+## Supported versions
+
+This repository is a fork of [marmelab/gremlins.js](https://github.com/marmelab/gremlins.js)
+used for dogfooding the library. Fixes are applied to the latest `master`.
+
+| Version | Supported |
+| ------- | --------- |
+| 2.2.x   | yes       |
+| < 2.2   | no        |
+
+## Reporting a vulnerability
+
+Please report suspected vulnerabilities privately via GitHub Security Advisories
+("Report a vulnerability" on the repository's Security tab) rather than opening a
+public issue. Include reproduction steps and the affected version.
+
+We aim to acknowledge a report within 5 working days and to ship a fix or a
+documented mitigation within 30 days, depending on severity.
+
+## Known residual risks
+
+These are accepted, documented risks for a monkey-testing library. They are not
+"vulnerabilities" in the library itself but behaviours to be aware of when
+running gremlins against a real (non-test) page.
+
+- **Dependency audit:** `npm audit` reports 0 high / 0 critical and 19 moderate
+  advisories, all in dev-only transitive dependencies (jest, glob, babel). No
+  semver-compatible security upgrades are available; the remaining updates are
+  breaking majors (Babel 8, ESLint 10) tracked separately. `npm audit` runs in CI
+  (`.travis.yml`) in non-blocking mode (`|| true`) while moderate dev-only
+  advisories remain.
+- **DOM XSS sink (typer):** the key signal is rendered with `textContent`
+  (SPEC-SEC-01). No `innerHTML` assignment remains in `src/`.
+- **Password overwrite (formFiller):** `formFiller` fills
+  `input[type="password"]` by default, which destroys password values on a real
+  page. Exclude fields with a `canFillElement` predicate, e.g.
+  `canFillElement: (el) => el.type !== 'password'` (SPEC-SEC-02).
+- **Destructive clicks (clicker):** the clicker dispatches synthetic mouse events
+  at random coordinates and can submit forms, delete data, or navigate. Restrict
+  targets with a `canClick` predicate, e.g. `canClick: (el) => !el.closest('form')`
+  (SPEC-SEC-03).
+- **Native dialog neutralization (alert mogwai):** the alert mogwai overrides
+  `window.alert`/`confirm`/`prompt` for the duration of an attack, suppressing
+  real browser dialogs. The originals are restored by `alertMogwai.cleanUp()`
+  (SPEC-SEC-04).

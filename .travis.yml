@@ -13,6 +13,7 @@ script:
     - npm run playwright:run
     - npm run crap || true
     - npm run dry || true
+    - npm audit || true
 
 branches:
     only:

@@ -18,7 +18,7 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 
 ## Out of scope (for now)
 
-- Changes to `src/` gremlins.js library source
+- Changes to `src/` gremlins.js library source (except security fixes tracked under SPEC-SEC-*)
 - New runtime dependencies
 - TypeScript migration or new test frameworks beyond existing jest + playwright
 
@@ -117,7 +117,44 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 -   [x] `npm run lint` clean post-upgrade
 -   [x] `npm audit` shows no high/critical (or documented residual)
 - **Scope:** `package.json` + `package-lock.json` version bumps and required config migrations for breaking majors (eslint 9 flat config, husky 9, rollup 4 plugin renames, prettier 3, rimraf 4+, jest 30 jsdom env). No changes to `src/` behaviour, no new runtime dependencies, no new test frameworks.
-- **Evidence:** (to be filled during verify)
+- **Evidence:** `npm audit` → 0 high / 0 critical, 19 moderate (all dev-only: jest/glob/babel transitive); `npm outdated` → only breaking majors (babel 8, eslint 10) and patch bumps remain, no semver-compatible security upgrades required; `npm run test` → 13 suites / 37 tests pass; `npm run build` succeeds; `npm run playwright:run` → 16/16 pass; `npm run lint` → 0 errors / 0 warnings (line endings normalized to LF via `.gitattributes`; see SPEC-SEC-05).
+
+---
+
+## SPEC-SEC-01: DOM XSS sink removed in typer.js
+
+- [x] `src/species/typer.js` uses `textContent` (not `innerHTML`) to render the key signal
+- [x] No `innerHTML` assignment remains in `src/` (test-setup `innerHTML` in `*.spec.js` is out of scope)
+- **Evidence:** `src/species/typer.js:32` now `typeSignal.textContent = String.fromCharCode(key);`; `grep innerHTML src/` matches only `*.spec.js` test setup; `npm run test` 13/37 pass; `npm run playwright:run` 16/16 pass.
+
+### SPEC-SEC-02: formFiller password overwrite risk documented
+
+- [x] `src/species/formFiller.js` documents that `input[type="password"]` is filled by default and how to exclude it via `canFillElement`
+- [x] Behaviour unchanged (password still filled by default; covered by SPEC-GREMLINS-09)
+- **Evidence:** comment added above `defaultMapElements`; password entry retained; `tests/formFiller.spec.js` "Form filler extended" passes on chromium + firefox (password reaches filled state).
+
+### SPEC-SEC-03: clicker destructive-action risk documented
+
+- [x] `src/species/clicker.js` documents that clicks can trigger destructive actions (submit/delete/navigate) and how to restrict via `canClick`
+- **Evidence:** comment added above `defaultCanClick` referencing `canClick` predicate and SECURITY.md.
+
+### SPEC-SEC-04: alert mogwai dialog-neutralization risk documented
+
+- [x] `src/mogwais/alert.js` documents that `window.alert/confirm/prompt` are overridden (neutralizing native dialogs) and restored by `cleanUp()`
+- **Evidence:** comment added above the `window.alert` capture referencing `alertMogwai.cleanUp()` and SECURITY.md.
+
+### SPEC-SEC-05: ESLint security rules active
+
+- [x] `eslint.config.js` (flat config, the effective config for ESLint 9) enables `no-eval`, `no-implied-eval`, `no-script-url`
+- [x] `npm run lint` reports 0 errors / 0 warnings (no rules disabled, no suppressions added)
+- **Evidence:** `eslint.config.js` rules add the three core rules as `error`; `npm run lint` → 0 errors / 0 warnings (exit 0). CRLF line endings were normalized to LF via `.gitattributes` (`* text=auto eol=lf`) plus `npx prettier --write "**/*.js"`; the redundant `.eslintignore` was removed (it triggered an ESLint 9 deprecation warning). Zero security-rule violations.
+
+### SPEC-SEC-06: security process in place
+
+- [x] `SECURITY.md` exists with disclosure process and residual-risk list
+- [x] `.github/dependabot.yml` enables weekly npm dependency updates
+- [x] `.travis.yml` runs `npm audit` on every push
+- **Evidence:** `SECURITY.md` created (supported versions, reporting, residual risks); `.github/dependabot.yml` created (npm, weekly); `.travis.yml` script includes `npm audit || true`.
 
 ---
 
@@ -128,4 +165,4 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 
 ## Next implement target
 
-SPEC-DEPS-01 (upgrade all npm frameworks to latest).
+SPEC-SEC-01..06 (security fixes: XSS sink, risk documentation, ESLint security rules, security process).

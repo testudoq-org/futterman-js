@@ -82,6 +82,11 @@ const getDefaultConfig = (randomizer, window) => {
         return email;
     };
 
+    // Security note: this default map includes `input[type="password"]`, so the
+    // formFiller will overwrite password fields on the page under test. That is
+    // destructive on a production page. To exclude password (or any) fields,
+    // supply a `canFillElement` predicate in the user config, e.g.
+    // `canFillElement: (el) => el.type !== 'password'`. See SECURITY.md.
     const defaultMapElements = {
         textarea: fillTextAreaElement,
         'input[type="text"]': fillTextElement,
