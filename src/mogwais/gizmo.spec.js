@@ -1,7 +1,7 @@
 import gizmo from './gizmo';
 
 jest.useFakeTimers('legacy');
-jest.spyOn(global, 'setTimeout');;
+jest.spyOn(global, 'setTimeout');
 
 describe('gizmo', () => {
     let config;
@@ -60,4 +60,3 @@ describe('gizmo', () => {
         expect(setTimeout).toHaveBeenLastCalledWith(expect.any(Function), 4);
     });
 });
-

@@ -1,7 +1,7 @@
 import clicker from './clicker';
 
 jest.useFakeTimers('legacy');
-jest.spyOn(global, 'setTimeout');;
+jest.spyOn(global, 'setTimeout');
 
 describe('clicker', () => {
     const dispatchEventSpy = jest.fn();
@@ -92,7 +92,7 @@ describe('clicker', () => {
             false,
             false,
             0,
-            null
+            null,
         );
         expect(dispatchEventSpy).toHaveBeenCalledTimes(1);
 
@@ -104,4 +104,3 @@ describe('clicker', () => {
         expect(setTimeout).toHaveBeenNthCalledWith(2, expect.any(Function), 50);
     });
 });
-

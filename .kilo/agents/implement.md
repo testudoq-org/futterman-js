@@ -1,12 +1,12 @@
 ---
 description: Make the smallest change that advances one named SPEC item, then hand off to verify.
 mode: primary
-color: "#10B981"
+color: '#10B981'
 permission:
-  edit:
-    "*": allow
-    "SPEC.md": deny
-    "specs/**": deny
+    edit:
+        '*': allow
+        'SPEC.md': deny
+        'specs/**': deny
 ---
 
 > This repository is a fork of marmelab/gremlins.js and is not an MV3 application.

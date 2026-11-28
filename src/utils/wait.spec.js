@@ -1,7 +1,7 @@
 import wait from './wait';
 
 jest.useFakeTimers('legacy');
-jest.spyOn(global, 'setTimeout');;
+jest.spyOn(global, 'setTimeout');
 
 describe('wait', () => {
     it('should call setTimeout and wait x ms', () => {
@@ -11,4 +11,3 @@ describe('wait', () => {
         expect(setTimeout).toHaveBeenLastCalledWith(expect.any(Function), 1000);
     });
 });
-

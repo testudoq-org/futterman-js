@@ -120,38 +120,39 @@ const getDefaultConfig = (randomizer, window) => {
     };
 };
 
-export default (userConfig) => ({ logger, randomizer, window }) => {
-    const document = window.document;
+export default (userConfig) =>
+    ({ logger, randomizer, window }) => {
+        const document = window.document;
 
-    const config = { ...getDefaultConfig(randomizer, window), ...userConfig };
+        const config = { ...getDefaultConfig(randomizer, window), ...userConfig };
 
-    return () => {
-        // Retrieve all selectors
-        const elementTypes = Object.keys(config.elementMapTypes);
+        return () => {
+            // Retrieve all selectors
+            const elementTypes = Object.keys(config.elementMapTypes);
 
-        let element;
-        let nbTries = 0;
+            let element;
+            let nbTries = 0;
 
-        do {
-            // Find a random element within all selectors
-            const elements = document.querySelectorAll(elementTypes.join(','));
-            if (elements.length === 0) return;
-            element = randomizer.pick(elements);
-            nbTries++;
-            if (nbTries > config.maxNbTries) return;
-        } while (!element || !config.canFillElement(element));
+            do {
+                // Find a random element within all selectors
+                const elements = document.querySelectorAll(elementTypes.join(','));
+                if (elements.length === 0) return;
+                element = randomizer.pick(elements);
+                nbTries++;
+                if (nbTries > config.maxNbTries) return;
+            } while (!element || !config.canFillElement(element));
 
-        // Retrieve element type
-        const elementType = Object.keys(config.elementMapTypes).find((selector) => element.matches(selector));
+            // Retrieve element type
+            const elementType = Object.keys(config.elementMapTypes).find((selector) => element.matches(selector));
 
-        const value = config.elementMapTypes[elementType](element);
+            const value = config.elementMapTypes[elementType](element);
 
-        if (typeof config.showAction === 'function') {
-            config.showAction(element);
-        }
+            if (typeof config.showAction === 'function') {
+                config.showAction(element);
+            }
 
-        if (logger && config.log) {
-            logger.log('gremlin', 'formFiller', 'input', value, 'in', element);
-        }
+            if (logger && config.log) {
+                logger.log('gremlin', 'formFiller', 'input', value, 'in', element);
+            }
+        };
     };
-};

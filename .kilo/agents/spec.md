@@ -1,12 +1,12 @@
 ---
 description: Clarify acceptance criteria and keep the living SPEC accurate. No production code.
 mode: primary
-color: "#3B82F6"
+color: '#3B82F6'
 permission:
-  edit:
-    "*": deny
-    "*.md": allow
-  bash: deny
+    edit:
+        '*': deny
+        '*.md': allow
+    bash: deny
 ---
 
 > This repository is a fork of marmelab/gremlins.js and is not an MV3 application.

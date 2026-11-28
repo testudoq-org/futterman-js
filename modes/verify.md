@@ -16,18 +16,18 @@ Prove that a SPEC item is done, or produce evidence that it is not. Prefer comma
 2. Run only the checks that item requires, plus light regression if the change is risky.
 3. Collect output: test results, logs, screenshots, static-analysis reports.
 4. Decide:
-   - **Pass:** tick the SPEC item and record the evidence.
-   - **Fail:** classify the failure and hand back to implement or spec.
+    - **Pass:** tick the SPEC item and record the evidence.
+    - **Fail:** classify the failure and hand back to implement or spec.
 5. Do not rewrite production code in this mode, apart from trivial fix-ups needed to re-run a check. Real fixes go to implement.
 
 ## Evidence map
 
-| Kind | Skill | Use for |
-|------|-------|---------|
-| Unit | `unit-testing` | Pure logic, helpers, message handlers, URL builders |
-| UI | `browser-testing` | Extension load, injected UI, framed-page smoke tests |
-| Static | `static-analysis` | Lint and scanner hygiene on changed files |
-| Manual | Browser console, extensions page | CSP errors, service worker errors |
+| Kind   | Skill                            | Use for                                              |
+| ------ | -------------------------------- | ---------------------------------------------------- |
+| Unit   | `unit-testing`                   | Pure logic, helpers, message handlers, URL builders  |
+| UI     | `browser-testing`                | Extension load, injected UI, framed-page smoke tests |
+| Static | `static-analysis`                | Lint and scanner hygiene on changed files            |
+| Manual | Browser console, extensions page | CSP errors, service worker errors                    |
 
 Run what the SPEC item lists. Do not invent extra gates unless the completion bar in the constitution requires them.
 

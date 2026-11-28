@@ -79,27 +79,27 @@
         const mogwaisNames = ['alert', 'fps', 'gizmo'];
         const strategiesNames = ['distribution', 'allTogether', 'bySpecies'];
         const species = speciesNames
-            .map(name => {
+            .map((name) => {
                 const isActive = document.getElementById(name).checked;
                 return isActive ? `gremlins.species.${name}()` : null;
             })
-            .filter(value => value)
+            .filter((value) => value)
             .join(',');
 
         const mogwais = mogwaisNames
-            .map(name => {
+            .map((name) => {
                 const isActive = document.getElementById(name).checked;
                 return isActive ? `gremlins.mogwais.${name}()` : null;
             })
-            .filter(value => value)
+            .filter((value) => value)
             .join(',');
 
         const strategies = strategiesNames
-            .map(name => {
+            .map((name) => {
                 const isActive = document.getElementById(name).checked;
                 return isActive ? `gremlins.strategies.${name}()` : null;
             })
-            .filter(value => value)
+            .filter((value) => value)
             .join(',');
 
         const script = `
@@ -125,15 +125,17 @@
         document.getElementById('bookmarklet').href = script.replace(/\s\s+/g, ' ');
     }
 
-    function displayExposedGremlins () {
-        console.log(`Gremlins is available in your Console. Try gremlins.createHorde().unleash() to unleash the horde !`);
+    function displayExposedGremlins() {
+        console.log(
+            `Gremlins is available in your Console. Try gremlins.createHorde().unleash() to unleash the horde !`,
+        );
     }
 
     function exposeGremlins() {
-        const script = document.createElement("script");
-        script.type = "text/javascript";
-        script.src = "https://unpkg.com/gremlins.js";
-        script.addEventListener('load', displayExposedGremlins, false)
+        const script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.src = 'https://unpkg.com/gremlins.js';
+        script.addEventListener('load', displayExposedGremlins, false);
         document.body.appendChild(script);
     }
 

@@ -69,41 +69,42 @@ const getDefaultConfig = (randomizer, window) => {
     };
 };
 
-export default (userConfig) => ({ logger, randomizer, window }) => {
-    const document = window.document;
-    const config = {
-        ...getDefaultConfig(randomizer, window),
-        ...userConfig,
+export default (userConfig) =>
+    ({ logger, randomizer, window }) => {
+        const document = window.document;
+        const config = {
+            ...getDefaultConfig(randomizer, window),
+            ...userConfig,
+        };
+
+        return () => {
+            let position;
+            let posX;
+            let posY;
+            let targetElement;
+            let nbTries = 0;
+
+            do {
+                position = config.positionSelector();
+                posX = position[0];
+                posY = position[1];
+                targetElement = document.elementFromPoint(posX, posY);
+                nbTries++;
+                if (nbTries > config.maxNbTries) return;
+            } while (!targetElement || !config.canClick(targetElement));
+
+            const evt = document.createEvent('MouseEvents');
+            const clickType = randomizer.pick(config.clickTypes);
+            // todo remove deprecated https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/initMouseEvent
+            evt.initMouseEvent(clickType, true, true, window, 0, 0, 0, posX, posY, false, false, false, false, 0, null);
+            targetElement.dispatchEvent(evt);
+
+            if (typeof config.showAction === 'function') {
+                config.showAction(posX, posY, clickType);
+            }
+
+            if (logger && config.log) {
+                logger.log('gremlin', 'clicker   ', clickType, 'at', posX, posY);
+            }
+        };
     };
-
-    return () => {
-        let position;
-        let posX;
-        let posY;
-        let targetElement;
-        let nbTries = 0;
-
-        do {
-            position = config.positionSelector();
-            posX = position[0];
-            posY = position[1];
-            targetElement = document.elementFromPoint(posX, posY);
-            nbTries++;
-            if (nbTries > config.maxNbTries) return;
-        } while (!targetElement || !config.canClick(targetElement));
-
-        const evt = document.createEvent('MouseEvents');
-        const clickType = randomizer.pick(config.clickTypes);
-        // todo remove deprecated https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/initMouseEvent
-        evt.initMouseEvent(clickType, true, true, window, 0, 0, 0, posX, posY, false, false, false, false, 0, null);
-        targetElement.dispatchEvent(evt);
-
-        if (typeof config.showAction === 'function') {
-            config.showAction(posX, posY, clickType);
-        }
-
-        if (logger && config.log) {
-            logger.log('gremlin', 'clicker   ', clickType, 'at', posX, posY);
-        }
-    };
-};

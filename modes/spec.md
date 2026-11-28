@@ -16,8 +16,8 @@ Clarify what "done" means and keep the living SPEC accurate. Do not implement fe
 1. Read the living SPEC and any linked requirements.
 2. Inspect the repository enough to know what already exists.
 3. Write or update SPEC items so each has:
-   - a clear acceptance criterion
-   - the evidence required to prove it (tests, manual checks, reports)
+    - a clear acceptance criterion
+    - the evidence required to prove it (tests, manual checks, reports)
 4. Name the single SPEC item (or small set) that the next implement pass will advance.
 5. Reject or split work that cannot be tied to a SPEC item.
 

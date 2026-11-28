@@ -3,14 +3,14 @@ name: implement
 description: Make the smallest change that advances one named SPEC item, then hand off to verify.
 tools: ['search', 'read', 'edit', 'execute']
 handoffs:
-  - label: Verify the change
-    agent: verify
-    prompt: Verify the SPEC item named in the handoff above. Follow modes/verify.md.
-    send: false
-  - label: Back to spec
-    agent: spec
-    prompt: The change is blocked by a missing or unclear requirement. Follow modes/spec.md.
-    send: false
+    - label: Verify the change
+      agent: verify
+      prompt: Verify the SPEC item named in the handoff above. Follow modes/verify.md.
+      send: false
+    - label: Back to spec
+      agent: spec
+      prompt: The change is blocked by a missing or unclear requirement. Follow modes/spec.md.
+      send: false
 ---
 
 > This repository is a fork of marmelab/gremlins.js and is not an MV3 application.

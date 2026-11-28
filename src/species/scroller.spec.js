@@ -1,7 +1,7 @@
 import scroller from './scroller';
 
 jest.useFakeTimers('legacy');
-jest.spyOn(global, 'setTimeout');;
+jest.spyOn(global, 'setTimeout');
 
 describe('scroller', () => {
     let consoleMock;
@@ -69,4 +69,3 @@ describe('scroller', () => {
         expect(setTimeout).toHaveBeenNthCalledWith(2, expect.any(Function), 50);
     });
 });
-

@@ -1,7 +1,7 @@
 import formFiller from './formFiller';
 
 jest.useFakeTimers('legacy');
-jest.spyOn(global, 'setTimeout');;
+jest.spyOn(global, 'setTimeout');
 
 describe('formFiller', () => {
     let consoleMock;
@@ -71,4 +71,3 @@ describe('formFiller', () => {
         expect(setTimeout).toHaveBeenCalledWith(expect.any(Function), 500);
     });
 });
-

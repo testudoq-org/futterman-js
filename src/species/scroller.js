@@ -9,14 +9,14 @@ const getDefaultConfig = (randomizer, window) => {
             body.offsetWidth,
             documentElement.scrollWidth,
             documentElement.offsetWidth,
-            documentElement.clientWidth
+            documentElement.clientWidth,
         );
         const documentHeight = Math.max(
             body.scrollHeight,
             body.offsetHeight,
             documentElement.scrollHeight,
             documentElement.offsetHeight,
-            documentElement.clientHeight
+            documentElement.clientHeight,
         );
 
         return [
@@ -59,21 +59,22 @@ const getDefaultConfig = (randomizer, window) => {
     };
 };
 
-export default (userConfig) => ({ logger, randomizer, window }) => {
-    const config = { ...getDefaultConfig(randomizer, window), ...userConfig };
-    return () => {
-        const position = config.positionSelector();
-        const scrollX = position[0];
-        const scrollY = position[1];
+export default (userConfig) =>
+    ({ logger, randomizer, window }) => {
+        const config = { ...getDefaultConfig(randomizer, window), ...userConfig };
+        return () => {
+            const position = config.positionSelector();
+            const scrollX = position[0];
+            const scrollY = position[1];
 
-        window.scrollTo(scrollX, scrollY);
+            window.scrollTo(scrollX, scrollY);
 
-        if (typeof config.showAction === 'function') {
-            config.showAction(scrollX, scrollY);
-        }
+            if (typeof config.showAction === 'function') {
+                config.showAction(scrollX, scrollY);
+            }
 
-        if (logger && config.log) {
-            logger.log('gremlin', 'scroller  ', 'scroll to', scrollX, scrollY);
-        }
+            if (logger && config.log) {
+                logger.log('gremlin', 'scroller  ', 'scroll to', scrollX, scrollY);
+            }
+        };
     };
-};

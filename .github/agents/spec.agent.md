@@ -3,10 +3,10 @@ name: spec
 description: Clarify acceptance criteria and keep the living SPEC accurate. No production code.
 tools: ['search', 'read', 'edit']
 handoffs:
-  - label: Start implementation
-    agent: implement
-    prompt: Implement the SPEC item named in the handoff line above. Follow modes/implement.md.
-    send: false
+    - label: Start implementation
+      agent: implement
+      prompt: Implement the SPEC item named in the handoff line above. Follow modes/implement.md.
+      send: false
 ---
 
 > This repository is a fork of marmelab/gremlins.js and is not an MV3 application.

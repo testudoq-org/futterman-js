@@ -10,14 +10,14 @@ title: 'Bug: '
   React packages to make sure your issue has not already been fixed.
 -->
 
--   `gremlins.js` version:
--   `node` version:
--   `npm` (or `yarn`) version:
--   browser version:
+- `gremlins.js` version:
+- `node` version:
+- `npm` (or `yarn`) version:
+- browser version:
 
 ## Steps To Reproduce
 
-1. 2.
+1.  2.
 
 <!--
   Your bug will get fixed much faster if we can run your code and it doesn't
