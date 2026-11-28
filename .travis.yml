@@ -9,7 +9,7 @@ install:
 script:
     - npm run test
     - npm run build
-    - npx playwright install chromium
+    - npx playwright install
     - npm run playwright:run
 
 branches:

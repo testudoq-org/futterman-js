@@ -16,7 +16,10 @@ module.exports = defineConfig({
         headless: true,
         trace: 'retain-on-failure',
     },
-    projects: [{ name: 'chromium' }],
+    projects: [
+        { name: 'chromium', use: { browserName: 'chromium' } },
+        { name: 'firefox', use: { browserName: 'firefox' } },
+    ],
     webServer: {
         command: `npx serve . -l ${PORT}`,
         url: BASE_URL,
