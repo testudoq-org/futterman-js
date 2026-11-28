@@ -26,6 +26,28 @@ async function unleashHorde(page) {
     }, seed);
 }
 
+async function stopHorde(page) {
+    return page.evaluate(async (hordeSeed) => {
+        const gremlins = window.gremlins;
+        const horde = gremlins.createHorde({
+            species: [
+                gremlins.species.clicker(),
+                gremlins.species.formFiller(),
+                gremlins.species.toucher(),
+                gremlins.species.scroller(),
+                gremlins.species.typer(),
+            ],
+            mogwais: [gremlins.mogwais.alert(), gremlins.mogwais.fps(), gremlins.mogwais.gizmo()],
+            strategies: [gremlins.strategies.distribution({ nb: 300, delay: 5 })],
+            window: window,
+            randomizer: new gremlins.Chance(hordeSeed),
+        });
+        const promise = horde.unleash();
+        horde.stop();
+        await promise;
+        return document.readyState;
+    }, seed);
+}
 test.describe('Monkey', () => {
     let exceptions;
 
@@ -49,5 +71,12 @@ test.describe('Monkey', () => {
         await page.click('#sentinel-button');
         await expect(page.locator('#sentinel')).toHaveText('OK');
         expect(await page.evaluate(() => document.readyState)).toBe('complete');
+    });
+
+    test('should halt an in-progress attack when stop is called', async ({ page }) => {
+        const readyState = await stopHorde(page);
+        expect(readyState).toBe('complete');
+        await page.click('#sentinel-button');
+        await expect(page.locator('#sentinel')).toHaveText('OK');
     });
 });
