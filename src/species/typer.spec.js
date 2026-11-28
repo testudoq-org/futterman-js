@@ -1,6 +1,7 @@
 import typer from './typer';
 
 jest.useFakeTimers('legacy');
+jest.spyOn(global, 'setTimeout');;
 
 describe('typer', () => {
     const dispatchEventSpy = jest.fn();
@@ -94,3 +95,4 @@ describe('typer', () => {
         expect(setTimeout).toHaveBeenNthCalledWith(2, expect.any(Function), 50);
     });
 });
+
