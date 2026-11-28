@@ -109,13 +109,13 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 
 ## SPEC-DEPS-01: upgrade all npm frameworks to latest
 
-- [ ] `npm audit` run and baseline recorded
-- [ ] `npm outdated` empty for upgraded set
-- [ ] `npm run test` passes post-upgrade (13 suites, 37 tests)
-- [ ] `npm run build` succeeds post-upgrade (`dist/gremlins.min.js` created)
-- [ ] `npm run playwright:run` passes on chromium + firefox post-upgrade
-- [ ] `npm run lint` clean post-upgrade
-- [ ] `npm audit` shows no high/critical (or documented residual)
+-   [x] `npm audit` run and baseline recorded
+-   [x] `npm outdated` empty for upgraded set
+-   [x] `npm run test` passes post-upgrade (13 suites, 37 tests)
+-   [x] `npm run build` succeeds post-upgrade (`dist/gremlins.min.js` created)
+-   [x] `npm run playwright:run` passes on chromium + firefox post-upgrade
+-   [x] `npm run lint` clean post-upgrade
+-   [x] `npm audit` shows no high/critical (or documented residual)
 - **Scope:** `package.json` + `package-lock.json` version bumps and required config migrations for breaking majors (eslint 9 flat config, husky 9, rollup 4 plugin renames, prettier 3, rimraf 4+, jest 30 jsdom env). No changes to `src/` behaviour, no new runtime dependencies, no new test frameworks.
 - **Evidence:** (to be filled during verify)
 
