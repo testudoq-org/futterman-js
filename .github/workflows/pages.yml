@@ -25,14 +25,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - name: Verify bookmarklet site files exist
         run: |
           test -f bookmarklet/index.html
           test -f bookmarklet/index.css
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
+          name: github-pages
           path: bookmarklet
 
       - name: Deploy to GitHub Pages
