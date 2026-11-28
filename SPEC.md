@@ -54,38 +54,38 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 
 -   [x] `.travis.yml` script includes `npm run build` before `npm run playwright:run`
 -   [ ] CI passes
--   **Evidence:** `.travis.yml` script is `npm run test && npm run build && npx playwright install chromium && npm run playwright:run`.
+-   **Evidence:** `.travis.yml` script is `npm run test && npm run build && npx playwright install && npm run playwright:run`.
 -   **Note:** CI run could not be executed locally; the config is in place for Travis to run headless Chromium.
 
 ### SPEC-GREMLINS-06: Playwright suite runs on more than one browser
 
--   [ ] Playwright config defines chromium + firefox projects (webkit optional)
--   [ ] `.travis.yml` installs all browsers before running
--   **Evidence:** TBD
+-   [x] Playwright config defines chromium + firefox projects (webkit optional)
+-   [x] `.travis.yml` installs all browsers before running
+-   **Evidence:** `npm run playwright:run` → 16 tests passed across chromium + firefox.
 
 ### SPEC-GREMLINS-07: negative monkey test proves uncaught-exception detector fires
 
--   [ ] `tests/pages/error.html` throws on load
--   [ ] `tests/monkey-negative.spec.js` asserts pageerror collector length > 0 and message contains `boom`
--   **Evidence:** TBD
+-   [x] `tests/pages/error.html` throws on load
+-   [x] `tests/monkey-negative.spec.js` asserts pageerror collector length > 0 and message contains `boom`
+-   **Evidence:** `npm run playwright:run` → `tests/monkey-negative.spec.js` passed on both browsers.
 
 ### SPEC-GREMLINS-08: horde.stop() halts an in-progress attack e2e
 
--   [ ] `horde.stop()` called mid-run; unleash promise resolves
--   [ ] `document.readyState === 'complete'` and sentinel still mutates
--   **Evidence:** TBD
+-   [x] `horde.stop()` called mid-run; unleash promise resolves
+-   [x] `document.readyState === 'complete'` and sentinel still mutates
+-   **Evidence:** `npm run playwright:run` → `tests/monkey.spec.js` "should halt an in-progress attack when stop is called" passed on both browsers.
 
 ### SPEC-GREMLINS-09: formFiller e2e covers remaining element types
 
--   [ ] `tests/pages/formFillerExtended.html` includes textarea/select/radio/checkbox/password
--   [ ] Extended spec asserts each reaches a filled state
--   **Evidence:** TBD
+-   [x] `tests/pages/formFillerExtended.html` includes textarea/select/radio/checkbox/password
+-   [x] Extended spec asserts each reaches a filled state
+-   **Evidence:** `npm run playwright:run` → `tests/formFiller.spec.js` "Form filler extended" passed on both browsers.
 
 ### SPEC-GREMLINS-10: dead dialog handler removed
 
--   [ ] `page.on('dialog', ...)` removed from `tests/monkey.spec.js`
--   [ ] Rationale documented (alert mogwai neutralizes native dialogs)
--   **Evidence:** TBD
+-   [x] `page.on('dialog', ...)` removed from `tests/monkey.spec.js`
+-   [x] Rationale documented (alert mogwai neutralizes native dialogs)
+-   **Evidence:** `npm run lint` clean; `npm run playwright:run` 16/16 passed.
 
 ---
 
@@ -96,4 +96,4 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 
 ## Next implement target
 
-SPEC-GREMLINS-06 through SPEC-GREMLINS-10 added unticked; implement per plan.
+SPEC-GREMLINS-06 through SPEC-GREMLINS-10 complete with local Playwright evidence.
