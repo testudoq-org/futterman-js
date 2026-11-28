@@ -19,7 +19,9 @@
         "deploy-gh-pages": "gh-pages --dist bookmarklet",
         "doctoc": "doctoc README.md",
         "playwright:open": "playwright test --ui",
-        "playwright:run": "playwright test"
+        "playwright:run": "playwright test",
+        "crap": "crap4js",
+        "dry": "dry4js src"
     },
     "repository": {
         "type": "git",
@@ -48,8 +50,10 @@
         "@rollup/plugin-node-resolve": "^7.1.1",
         "babel-eslint": "^10.1.0",
         "babel-jest": "^25.3.0",
+        "crap4js": "^1.0.1-beta.8",
         "cross-env": "^7.0.2",
         "doctoc": "^1.4.0",
+        "dry-4-js": "^0.5.0-alpha.5",
         "eslint": "^6.8.0",
         "eslint-config-prettier": "^6.10.1",
         "eslint-plugin-babel": "^5.3.0",
@@ -72,6 +76,11 @@
     "dependencies": {
         "chance": "^1.1.4",
         "core-js": "^3.6.4"
+    },
+    "crap": {
+        "coverageCommand": "npm run test -- --coverage",
+        "coverageDir": "coverage",
+        "sourceGlob": ["src/**/*.js", "!**/*.spec.js"]
     },
     "husky": {
         "hooks": {

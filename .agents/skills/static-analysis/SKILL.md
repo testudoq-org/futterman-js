@@ -20,7 +20,11 @@ Verify asks for hygiene evidence on changed files, or the SPEC requires a clean 
 3. Scope the run to changed files when the tool supports it.
 4. Treat only new issues on touched code as blockers unless the SPEC says otherwise.
 
-## Rules
+## Available scanners
+
+- `npm run lint` — ESLint over the repo.
+- `npm run dry` — structural duplicate scan over `src` (dry-4-js).
+- `npm run crap` — CRAP metric report from jest LCOV coverage (crap4js).
 
 - Do not disable rules to pass a single change without SPEC agreement.
 - Record rule ids and file locations for every failure.

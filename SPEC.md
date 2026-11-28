@@ -87,6 +87,24 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 -   [x] Rationale documented (alert mogwai neutralizes native dialogs)
 -   **Evidence:** `npm run lint` clean; `npm run playwright:run` 16/16 passed.
 
+### SPEC-GREMLINS-11: dry-4-js structural duplicate scan
+
+-   [x] `dry-4-js` is a devDependency
+-   [x] `npm run dry` runs a structural duplicate scan over `src`
+-   **Evidence:** `npm ls dry-4-js` → dry-4-js@0.5.0-alpha.5; `npm run dry` → "0 duplicate pair(s) found."
+
+### SPEC-GREMLINS-12: crap4js CRAP report from jest LCOV
+
+-   [x] `crap4js` is a devDependency
+-   [x] `npm run test -- --coverage` writes `coverage/lcov.info`
+-   [x] `npm run crap` prints a CRAP report
+-   **Evidence:** `npm ls crap4js` → crap4js@1.0.1-beta.8; `coverage/lcov.info` exists; `npm run crap` → CRAP Report (1 high-risk function).
+
+### SPEC-GREMLINS-13: CI runs both quality tools (non-blocking)
+
+-   [x] `.travis.yml` script includes `npm run crap` and `npm run dry`
+-   **Evidence:** `.travis.yml` script now includes `npm run crap || true` and `npm run dry || true`.
+
 ---
 
 ## Regression
@@ -96,4 +114,4 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 
 ## Next implement target
 
-SPEC-GREMLINS-06 through SPEC-GREMLINS-10 complete with local Playwright evidence.
+SPEC-GREMLINS-11 through SPEC-GREMLINS-13 (dry-4-js and crap4js dev quality tools).

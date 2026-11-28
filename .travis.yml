@@ -11,6 +11,8 @@ script:
     - npm run build
     - npx playwright install
     - npm run playwright:run
+    - npm run crap || true
+    - npm run dry || true
 
 branches:
     only:
