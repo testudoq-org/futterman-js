@@ -40,7 +40,8 @@ describe('toucher', () => {
         });
         jest.spyOn(document, 'createEvent').mockImplementation(() => ({ initEvent: initEventSpy }));
 
-        jest.useFakeTimers();
+        jest.useFakeTimers('legacy');
+        jest.spyOn(global, 'setTimeout');
 
         config = {
             logger: consoleMock,

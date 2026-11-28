@@ -3,14 +3,14 @@ name: verify
 description: Prove a SPEC item with tests and evidence, tick it on a pass, classify and hand back on a fail.
 tools: ['search', 'read', 'edit', 'execute']
 handoffs:
-  - label: Fix the defect
-    agent: implement
-    prompt: Fix the failure reported in the FAIL handoff above. Follow modes/implement.md.
-    send: false
-  - label: Revise the SPEC
-    agent: spec
-    prompt: Verify found behaviour that the SPEC does not cover. Follow modes/spec.md.
-    send: false
+    - label: Fix the defect
+      agent: implement
+      prompt: Fix the failure reported in the FAIL handoff above. Follow modes/implement.md.
+      send: false
+    - label: Revise the SPEC
+      agent: spec
+      prompt: Verify found behaviour that the SPEC does not cover. Follow modes/spec.md.
+      send: false
 ---
 
 > This repository is a fork of marmelab/gremlins.js and is not an MV3 application.

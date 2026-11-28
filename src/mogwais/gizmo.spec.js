@@ -1,6 +1,7 @@
 import gizmo from './gizmo';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
+jest.spyOn(global, 'setTimeout');
 
 describe('gizmo', () => {
     let config;

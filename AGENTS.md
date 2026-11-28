@@ -41,11 +41,11 @@ kilo.jsonc                     loads CONSTITUTION.md into every Kilo session
 
 Use a skill only when verify or implement needs that kind of evidence.
 
-| Skill | Use for |
-|-------|---------|
-| `unit-testing` | Pure logic, helpers, message handlers, URL builders |
+| Skill             | Use for                                              |
+| ----------------- | ---------------------------------------------------- |
+| `unit-testing`    | Pure logic, helpers, message handlers, URL builders  |
 | `browser-testing` | Extension load, injected UI, framed-page smoke tests |
-| `static-analysis` | Lint and scanner results on changed files |
+| `static-analysis` | Lint and scanner results on changed files            |
 
 ## Editing this pack
 

@@ -1,6 +1,7 @@
 import typer from './typer';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
+jest.spyOn(global, 'setTimeout');
 
 describe('typer', () => {
     const dispatchEventSpy = jest.fn();

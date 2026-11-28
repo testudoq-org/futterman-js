@@ -205,14 +205,14 @@ To add just the mogwais you want, use the `mogwai` configuration and `allMogwais
 
 `gremlins.js` currently provides a few gremlins and mogwais:
 
--   [clickerGremlin](src/species/clicker.js) clicks anywhere on the visible area of the document
--   [toucherGremlin](src/species/toucher.js) touches anywhere on the visible area of the document
--   [formFillerGremlin](src/species/formFiller.js) fills forms by entering data, selecting options, clicking checkboxes, etc
--   [scrollerGremlin](src/species/scroller.js) scrolls the viewport to reveal another part of the document
--   [typerGremlin](src/species/typer.js) types keys on the keyboard
--   [alertMogwai](src/mogwais/alert.js) prevents calls to alert() from blocking the test
--   [fpsMogwai](src/mogwais/fps.js) logs the number of frames per seconds (FPS) of the browser
--   [gizmoMogwai](src/mogwais/gizmo.js) can stop the gremlins when they go too far
+- [clickerGremlin](src/species/clicker.js) clicks anywhere on the visible area of the document
+- [toucherGremlin](src/species/toucher.js) touches anywhere on the visible area of the document
+- [formFillerGremlin](src/species/formFiller.js) fills forms by entering data, selecting options, clicking checkboxes, etc
+- [scrollerGremlin](src/species/scroller.js) scrolls the viewport to reveal another part of the document
+- [typerGremlin](src/species/typer.js) types keys on the keyboard
+- [alertMogwai](src/mogwais/alert.js) prevents calls to alert() from blocking the test
+- [fpsMogwai](src/mogwais/fps.js) logs the number of frames per seconds (FPS) of the browser
+- [gizmoMogwai](src/mogwais/gizmo.js) can stop the gremlins when they go too far
 
 ### Configuring Gremlins
 
@@ -252,9 +252,9 @@ horde.createHorde({
 
 Before starting the attack, you may want to execute custom code. This is especially useful to:
 
--   Start a profiler
--   Disable some features to better target the test
--   Bootstrap the application
+- Start a profiler
+- Disable some features to better target the test
+- Bootstrap the application
 
 Fortunately, `unleashHorde` is a Promise. So if you want to execute code before and after the unleash just do:
 
@@ -320,7 +320,7 @@ describe('Run gremlins.js inside a cypress test', () => {
     beforeEach(() =>
         cy.window().then((testedWindow) => {
             horde = createHorde({ window: testedWindow });
-        })
+        }),
     );
     it('should run gremlins.js', () => {
         return cy.wrap(horde.unleash()).then(() => {

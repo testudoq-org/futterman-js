@@ -49,45 +49,46 @@ const getDefaultConfig = (randomizer, window) => {
     };
 };
 
-export default (userConfig) => ({ logger, randomizer, window }) => {
-    const document = window.document;
-    const documentElement = document.documentElement;
-    const config = { ...getDefaultConfig(randomizer, window), ...userConfig };
+export default (userConfig) =>
+    ({ logger, randomizer, window }) => {
+        const document = window.document;
+        const documentElement = document.documentElement;
+        const config = { ...getDefaultConfig(randomizer, window), ...userConfig };
 
-    return () => {
-        const keyboardEvent = document.createEventObject
-            ? document.createEventObject()
-            : document.createEvent('Events');
-        const eventType = randomizer.pick(config.eventTypes);
-        const key = config.keyGenerator();
-        const posX = randomizer.natural({
-            max: Math.max(0, documentElement.clientWidth - 1),
-        });
-        const posY = randomizer.natural({
-            max: Math.max(0, documentElement.clientHeight - 1),
-        });
-        const targetElement = config.targetElement(posX, posY);
+        return () => {
+            const keyboardEvent = document.createEventObject
+                ? document.createEventObject()
+                : document.createEvent('Events');
+            const eventType = randomizer.pick(config.eventTypes);
+            const key = config.keyGenerator();
+            const posX = randomizer.natural({
+                max: Math.max(0, documentElement.clientWidth - 1),
+            });
+            const posY = randomizer.natural({
+                max: Math.max(0, documentElement.clientHeight - 1),
+            });
+            const targetElement = config.targetElement(posX, posY);
 
-        if (keyboardEvent.initEvent) {
-            keyboardEvent.initEvent(eventType, true, true);
-        }
+            if (keyboardEvent.initEvent) {
+                keyboardEvent.initEvent(eventType, true, true);
+            }
 
-        keyboardEvent.keyCode = key;
-        keyboardEvent.which = key;
-        keyboardEvent.keyCodeVal = key;
+            keyboardEvent.keyCode = key;
+            keyboardEvent.which = key;
+            keyboardEvent.keyCodeVal = key;
 
-        if (targetElement.dispatchEvent) {
-            targetElement.dispatchEvent(keyboardEvent);
-        } else {
-            targetElement.fireEvent('on' + eventType, keyboardEvent);
-        }
+            if (targetElement.dispatchEvent) {
+                targetElement.dispatchEvent(keyboardEvent);
+            } else {
+                targetElement.fireEvent('on' + eventType, keyboardEvent);
+            }
 
-        if (typeof config.showAction === 'function') {
-            config.showAction(targetElement, posX, posY, key);
-        }
+            if (typeof config.showAction === 'function') {
+                config.showAction(targetElement, posX, posY, key);
+            }
 
-        if (config.log && logger) {
-            logger.log('gremlin', 'typer type', String.fromCharCode(key), 'at', posX, posY);
-        }
+            if (config.log && logger) {
+                logger.log('gremlin', 'typer type', String.fromCharCode(key), 'at', posX, posY);
+            }
+        };
     };
-};

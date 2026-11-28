@@ -12,46 +12,47 @@ const getDefaultConfig = () => {
     };
 };
 
-export default (userConfig) => ({ logger, window }) => {
-    const config = { ...getDefaultConfig(), ...userConfig };
+export default (userConfig) =>
+    ({ logger, window }) => {
+        const config = { ...getDefaultConfig(), ...userConfig };
 
-    let initialTime = -Infinity; // force initial measure
-    let enabled;
+        let initialTime = -Infinity; // force initial measure
+        let enabled;
 
-    const loop = (time) => {
-        if (time - initialTime > config.delay) {
-            measureFPS(time);
-            initialTime = time;
-        }
-        if (!enabled) return;
-        window.requestAnimationFrame(loop);
-    };
-
-    const measureFPS = () => {
-        let lastTime;
-        const init = (time) => {
-            lastTime = time;
-            window.requestAnimationFrame(measure);
-        };
-        const measure = (time) => {
-            const fps = time - lastTime < NEXT_FRAME_MS ? 60 : 1000 / (time - lastTime);
-            const level = config.levelSelector(fps);
-            if (logger) {
-                logger[level]('mogwai ', 'fps       ', fps);
+        const loop = (time) => {
+            if (time - initialTime > config.delay) {
+                measureFPS(time);
+                initialTime = time;
             }
+            if (!enabled) return;
+            window.requestAnimationFrame(loop);
         };
-        window.requestAnimationFrame(init);
-    };
 
-    const fpsMogwai = () => {
-        enabled = true;
-        window.requestAnimationFrame(loop);
-    };
+        const measureFPS = () => {
+            let lastTime;
+            const init = (time) => {
+                lastTime = time;
+                window.requestAnimationFrame(measure);
+            };
+            const measure = (time) => {
+                const fps = time - lastTime < NEXT_FRAME_MS ? 60 : 1000 / (time - lastTime);
+                const level = config.levelSelector(fps);
+                if (logger) {
+                    logger[level]('mogwai ', 'fps       ', fps);
+                }
+            };
+            window.requestAnimationFrame(init);
+        };
 
-    fpsMogwai.cleanUp = () => {
-        enabled = false;
+        const fpsMogwai = () => {
+            enabled = true;
+            window.requestAnimationFrame(loop);
+        };
+
+        fpsMogwai.cleanUp = () => {
+            enabled = false;
+            return fpsMogwai;
+        };
+
         return fpsMogwai;
     };
-
-    return fpsMogwai;
-};

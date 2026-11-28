@@ -1,4 +1,4 @@
 {
-  // Loads the full constitution into every Kilo session, in addition to AGENTS.md.
-  "instructions": ["CONSTITUTION.md"]
+    // Loads the full constitution into every Kilo session, in addition to AGENTS.md.
+    "instructions": ["CONSTITUTION.md"],
 }

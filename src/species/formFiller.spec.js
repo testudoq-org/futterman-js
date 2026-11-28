@@ -1,6 +1,7 @@
 import formFiller from './formFiller';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
+jest.spyOn(global, 'setTimeout');
 
 describe('formFiller', () => {
     let consoleMock;

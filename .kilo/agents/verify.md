@@ -1,12 +1,12 @@
 ---
 description: Prove a SPEC item with tests and evidence, tick it on a pass, classify and hand back on a fail.
 mode: primary
-color: "#F59E0B"
+color: '#F59E0B'
 permission:
-  edit:
-    "*": ask
-    "SPEC.md": allow
-    "specs/**": allow
+    edit:
+        '*': ask
+        'SPEC.md': allow
+        'specs/**': allow
 ---
 
 > This repository is a fork of marmelab/gremlins.js and is not an MV3 application.

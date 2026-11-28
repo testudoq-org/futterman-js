@@ -3,7 +3,7 @@ import allTogether from './allTogether';
 import * as executeInSeries from '../utils/executeInSeries';
 import * as wait from '../utils/wait';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
 
 describe('allTogether', () => {
     it('should contains stop function', async () => {

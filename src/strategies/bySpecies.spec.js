@@ -3,7 +3,7 @@ import bySpecies from './bySpecies';
 import * as executeInSeries from '../utils/executeInSeries';
 import * as wait from '../utils/wait';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
 
 describe('bySpecies', () => {
     beforeEach(() => {});
