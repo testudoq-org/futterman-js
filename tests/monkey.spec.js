@@ -55,9 +55,8 @@ test.describe('Monkey', () => {
         exceptions = [];
         // Playwright equivalent of cy.on('uncaught:exception', ...).
         page.on('pageerror', (err) => exceptions.push(err));
-        // The alert/confirm/prompt mogwais can surface blocking dialogs;
-        // dismiss them so the run never hangs.
-        page.on('dialog', (dialog) => dialog.dismiss());
+        // The alert mogwai replaces native alert/confirm/prompt with loggers,
+        // so no real dialog ever fires; the dialog handler is intentionally omitted.
         await page.goto('/tests/pages/monkey.html');
     });
 
