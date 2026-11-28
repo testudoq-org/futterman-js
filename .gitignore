@@ -4,3 +4,6 @@ npm-debug.log
 test-results
 playwright-report
 coverage
+
+# Local agent planning state
+.kilo/plans/
