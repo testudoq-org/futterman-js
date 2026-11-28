@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <script src="/dist/gremlins.min.js"></script>
+    </head>
+    <body>
+        <input type="text" />
+        <input type="number" />
+        <input type="email" />
+        <a href="#">a link</a>
+        <button>a button</button>
+        <div id="sentinel">not clicked</div>
+        <button id="sentinel-button" onclick="document.getElementById('sentinel').textContent = 'OK'">sentinel</button>
+    </body>
+</html>

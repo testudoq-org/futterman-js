@@ -1,0 +1,18 @@
+language: node_js
+node_js:
+    - node # Current stable
+    - lts/* # Most recent LTS version
+
+install:
+    - npm ci
+
+script:
+    - npm run test
+    - npm run build
+    - npx playwright install chromium
+    - npm run playwright:run
+
+branches:
+    only:
+        - master
+        - next
