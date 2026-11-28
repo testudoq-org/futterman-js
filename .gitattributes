@@ -1,0 +1,3 @@
+# Normalize line endings to LF for all text files so lint (prettier) stays
+# consistent across platforms (avoids CRLF "Delete ␍" errors on Windows).
+* text=auto eol=lf
