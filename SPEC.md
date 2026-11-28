@@ -121,6 +121,17 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 
 ---
 
+## SPEC-DEPS-02: keep dependencies on latest compatible; defer Babel 8; migrate ESLint 10
+
+- [ ] `.github/dependabot.yml` ignores `@babel/* >= 8` (7.x patches still proposed)
+- [ ] Babel 8 PRs (#2/#3/#4) closed with documented blocker (`@rollup/plugin-babel` has no Babel 8 release)
+- [ ] ESLint 10 migration merged: `eslint ^10`, `@eslint/js` (+`globals`) added, dead `.eslintrc.js` removed
+- [ ] `npm run lint` clean, `npm test` 37/37, `npm run build` succeeds post-migration
+- **Evidence:** `npm ls @babel/core` → 7.x; `eslint --version` → 10.x; lint/test/build output; `gh pr list` shows #1–#4 closed.
+- **Out of scope:** Babel 8 code migration (tracked in T4), `src/` changes.
+
+---
+
 ## SPEC-SEC-01: DOM XSS sink removed in typer.js
 
 - [x] `src/species/typer.js` uses `textContent` (not `innerHTML`) to render the key signal
