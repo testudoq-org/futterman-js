@@ -54,3 +54,18 @@ Commits types such as as `docs:`,`style:`,`refactor:`,`perf:`,`test:` and `chore
 All commits message are going to be validated when they are created using husky hooks.
 
 **PRs that do not follow the commit message guidelines will not be merged.**
+
+## Git Hooks
+
+This project uses Husky v9 for Git hooks:
+
+- **pre-commit**: Runs `lint-staged` (ESLint + Prettier) on staged files. Commits are blocked if linting/formatting fails.
+- **commit-msg**: Runs `commitlint` in **advisory mode** — non-conventional commit messages print a warning but the commit is allowed. This may become blocking after a 30-day evaluation period or upon team alignment.
+
+To bypass hooks in exceptional cases, use `git commit --no-verify` (not recommended for regular use).
+
+On Windows, if hooks lose their executable bit after checkout, restore it with:
+
+```bash
+git update-index --chmod=+x .husky/pre-commit .husky/commit-msg
+```

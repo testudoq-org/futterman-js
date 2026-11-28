@@ -86,12 +86,6 @@
             "!**/*.spec.js"
         ]
     },
-    "husky": {
-        "hooks": {
-            "pre-commit": "lint-staged",
-            "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-        }
-    },
     "lint-staged": {
         "*.js": "eslint",
         "*.{js,json,md}": "prettier --write",
