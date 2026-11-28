@@ -17,6 +17,36 @@ async function unleashFormFiller(page) {
     }, seed);
 }
 
+const seedExtended = 'formFillerExtended';
+
+async function unleashFormFillerExtended(page) {
+    return page.evaluate((hordeSeed) => {
+        const gremlins = window.gremlins;
+        const horde = gremlins.createHorde({
+            species: [gremlins.species.formFiller()],
+            strategies: [gremlins.strategies.bySpecies({ nb: 10 })],
+            window: window,
+            randomizer: new gremlins.Chance(hordeSeed),
+        });
+        return horde.unleash();
+    }, seedExtended);
+}
+
+test.describe('Form filler extended', () => {
+    test.beforeEach(async ({ page }) => {
+        await page.goto('/tests/pages/formFillerExtended.html');
+    });
+
+    test('should fill extended element types', async ({ page }) => {
+        await unleashFormFillerExtended(page);
+        await expect(page.locator('textarea')).not.toHaveValue('');
+        await expect(page.locator('select')).not.toHaveValue('');
+        const radios = page.locator('input[type="radio"]');
+        const radioChecked = await radios.evaluateAll((els) => els.some((e) => e.checked));
+        expect(radioChecked).toBe(true);
+        await expect(page.locator('input[type="password"]')).not.toHaveValue('');
+    });
+});
 test.describe('Form filler', () => {
     test.beforeEach(async ({ page }) => {
         await page.goto('/tests/pages/formFiller.html');
