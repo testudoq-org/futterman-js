@@ -1,6 +1,6 @@
 import typer from './typer';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
 
 describe('typer', () => {
     const dispatchEventSpy = jest.fn();

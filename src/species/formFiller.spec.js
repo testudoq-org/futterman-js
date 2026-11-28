@@ -1,6 +1,6 @@
 import formFiller from './formFiller';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
 
 describe('formFiller', () => {
     let consoleMock;

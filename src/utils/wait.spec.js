@@ -1,6 +1,6 @@
 import wait from './wait';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
 
 describe('wait', () => {
     it('should call setTimeout and wait x ms', () => {

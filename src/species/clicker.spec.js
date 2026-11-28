@@ -1,6 +1,6 @@
 import clicker from './clicker';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
 
 describe('clicker', () => {
     const dispatchEventSpy = jest.fn();

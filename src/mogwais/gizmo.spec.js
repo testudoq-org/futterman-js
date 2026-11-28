@@ -1,6 +1,6 @@
 import gizmo from './gizmo';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
 
 describe('gizmo', () => {
     let config;

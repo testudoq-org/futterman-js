@@ -1,6 +1,6 @@
 import scroller from './scroller';
 
-jest.useFakeTimers();
+jest.useFakeTimers('legacy');
 
 describe('scroller', () => {
     let consoleMock;
