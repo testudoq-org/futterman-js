@@ -13,8 +13,6 @@ module.exports = [
         languageOptions: {
             ecmaVersion: 2020,
             sourceType: 'module',
-            parser: require('@babel/eslint-parser'),
-            parserOptions: { requireConfigFile: false, babelOptions: { presets: ['@babel/preset-env'] } },
             globals: {
                 ...jestGlobals,
                 global: 'readonly',
