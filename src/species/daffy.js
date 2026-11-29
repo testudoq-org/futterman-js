@@ -51,7 +51,7 @@ export default (userConfig = {}) =>
 
             const nativeInputValueSetter = Object.getOwnPropertyDescriptor(prototype, 'value').set;
             nativeInputValueSetter.call(element, newValue);
-            const event = new window.Event('input', { bubbles: true });
+            const event = new Event('input', { bubbles: true });
 
             // React 15
             event.simulated = true;

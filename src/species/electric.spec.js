@@ -96,4 +96,27 @@ describe('electric', () => {
 
         expect(chanceMock.pick).not.toHaveBeenCalled();
     });
+
+    it('should return early when canFire rejects every target', () => {
+        const canFireSpy = jest.fn(() => false);
+        const dispatchSpy = jest.spyOn(button, 'dispatchEvent');
+        const species = electric({ canFire: canFireSpy, showAction: false })(config);
+
+        species();
+
+        expect(canFireSpy).toHaveBeenCalledTimes(1);
+        expect(dispatchSpy).not.toHaveBeenCalled();
+        expect(chanceMock.pick).not.toHaveBeenCalled();
+    });
+
+    it('should fire events at targets accepted by canFire', () => {
+        const canFireSpy = jest.fn(() => true);
+        const dispatchSpy = jest.spyOn(button, 'dispatchEvent');
+        const species = electric({ canFire: canFireSpy, eventsPerBurst: 2, burstCount: 1, showAction: false })(config);
+
+        species();
+
+        expect(canFireSpy).toHaveBeenCalledTimes(1);
+        expect(dispatchSpy).toHaveBeenCalledTimes(2);
+    });
 });

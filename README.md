@@ -250,7 +250,7 @@ To add just the mogwais you want, use the `mogwai` configuration and `allMogwais
 - [formFillerGremlin](src/species/formFiller.js) fills forms by entering data, selecting options, clicking checkboxes, etc
 - [scrollerGremlin](src/species/scroller.js) scrolls the viewport to reveal another part of the document
 - [typerGremlin](src/species/typer.js) types keys on the keyboard
-- [stripeGremlin](src/species/stripe.js) pack leader that performs 2–4 rapid micro-actions (click, fill, scroll, type) per attack, preferring interactive elements
+- [stripeGremlin](src/species/stripe.js) pack leader that performs 2–4 rapid micro-actions (click, fill, scroll, type) per attack (configurable via `maxActionsPerAttack`, default 3), preferring interactive elements
 - [mohawkGremlin](src/species/mohawk.js) clicks destructive controls (delete, remove, reset, logout, …) and can optionally auto-accept confirmation dialogs
 - [electricGremlin](src/species/electric.js) fires rapid synthetic event bursts (pointer, key, focus/blur, resize, visibilitychange) to stress event handlers
 - [daffyGremlin](src/species/daffy.js) enters chaotic input (non-ASCII, emoji, RTL, zero-width, control chars) and toggles options in odd sequences

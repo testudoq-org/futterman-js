@@ -15,6 +15,11 @@ const getDefaultConfig = (randomizer, window) => {
 
     const defaultTargetSelector = 'a, button, input, select, textarea, [role="button"], [onclick], [tabindex]';
 
+    // Predicate gate for which elements may be targeted by the event storm.
+    const defaultCanFire = () => {
+        return true;
+    };
+
     const defaultShowAction = () => {
         const documentElement = document.documentElement;
         const x = Math.floor((documentElement.clientWidth || 0) / 2);
@@ -54,6 +59,7 @@ const getDefaultConfig = (randomizer, window) => {
         burstCount: 3,
         eventTypes: defaultEventTypes,
         targetSelector: defaultTargetSelector,
+        canFire: defaultCanFire,
         showAction: defaultShowAction,
         log: false,
     };
@@ -78,7 +84,9 @@ export default (userConfig = {}) =>
         };
 
         return () => {
-            const targets = document.querySelectorAll(config.targetSelector);
+            const targets = Array.from(document.querySelectorAll(config.targetSelector)).filter((element) =>
+                config.canFire(element),
+            );
             if (targets.length === 0) return;
 
             for (let burst = 0; burst < config.burstCount; burst++) {
