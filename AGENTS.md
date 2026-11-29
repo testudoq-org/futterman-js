@@ -2,7 +2,7 @@
 
 Spec-driven workflow for AI coding agents. Kilo Code and GitHub Copilot (in Visual Studio Code) both read this file, so it is the shared entry point. The full rules are in `CONSTITUTION.md`.
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is futterman.js, an independent fork of marmelab/gremlins.js and is not an MV3 application.
 
 ## Workflow
 

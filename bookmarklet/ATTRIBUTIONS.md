@@ -42,7 +42,8 @@ The Stripe, Electric Gremlin, and Daffy icons from this pack embed base64-encode
 
 ---
 
-## Gremlins.js
+## Gremlins.js (original library)
 
 - **Original library:** https://github.com/marmelab/gremlins.js
 - **License:** MIT
+- **Note:** This project is `futterman.js`, an independent fork of marmelab/gremlins.js. It retains the original MIT license and attribution to the original authors. This project is independently maintained and is not affiliated with or endorsed by marmelab.

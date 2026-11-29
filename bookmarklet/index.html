@@ -1,12 +1,12 @@
 <html>
     <head>
-        <title>Gremlins.js Bookmarklet</title>
+        <title>Futterman.js Bookmarklet</title>
         <link rel="icon" type="image/x-icon" href="favicon.ico" />
         <link rel="stylesheet" type="text/css" href="index.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap" />
-        <link rel="stylesheet" type="text/css" href="gremlins-80s.css?v=13" />
+        <link rel="stylesheet" type="text/css" href="futterman-80s.css?v=14" />
     </head>
     <body>
         <div class="bookmarklet">
@@ -68,16 +68,16 @@
 
             <div class="bookmarklet-container">
                 <p>Drag and drop the link below to your bookmarks toolbar</p>
-                <a id="bookmarklet" title="gremlins.js">gremlins.js</a>
+                <a id="bookmarklet" title="futterman.js">futterman.js</a>
             </div>
         </div>
         <div class="code-container">
             <h2 class="code-title">Bookmarklet Code</h2>
             <p id="code" class="code"></p>
         </div>
-        <footer class="spike-footer" aria-label="Gremlins.js 80s mode">
+        <footer class="spike-footer" aria-label="Futterman.js 80s mode">
             <img src="icons/web/gizmo.svg" alt="Gizmo" class="footer-icon" aria-hidden="true" />
-            <div class="glitch">GREMLINS.JS — 80s MODE ACTIVE</div>
+            <div class="glitch">FUTTERMAN.JS — 80s MODE ACTIVE</div>
         </footer>
     </body>
 </html>
@@ -90,7 +90,7 @@
         const species = speciesNames
             .map((name) => {
                 const isActive = document.getElementById(name).checked;
-                return isActive ? `gremlins.species.${name}()` : null;
+                return isActive ? `futterman.species.${name}()` : null;
             })
             .filter((value) => value)
             .join(',');
@@ -98,7 +98,7 @@
         const mogwais = mogwaisNames
             .map((name) => {
                 const isActive = document.getElementById(name).checked;
-                return isActive ? `gremlins.mogwais.${name}()` : null;
+                return isActive ? `futterman.mogwais.${name}()` : null;
             })
             .filter((value) => value)
             .join(',');
@@ -106,7 +106,7 @@
         const strategies = strategiesNames
             .map((name) => {
                 const isActive = document.getElementById(name).checked;
-                return isActive ? `gremlins.strategies.${name}()` : null;
+                return isActive ? `futterman.strategies.${name}()` : null;
             })
             .filter((value) => value)
             .join(',');
@@ -114,43 +114,48 @@
         const script = `
     javascript: (function() {
     function callback() {
-        gremlins.createHorde({
+        futterman.createHorde({
             species: [${species}],
             mogwais: [${mogwais}],
             strategies: [${strategies}]
         }).unleash();
     }
     var s = document.createElement("script");
-    s.src = "https://unpkg.com/gremlins.js";
-    if (s.addEventListener) {
-        s.addEventListener("load", callback, false);
-    } else if (s.readyState) {
+    s.src = "https://unpkg.com/futterman.js@2.2.1/dist/futterman.min.js";
+    s.addEventListener("load", callback, false);
+    s.addEventListener("error", function () {
+        console.error("Futterman.js bookmarklet: failed to load bundle from unpkg CDN.");
+    }, false);
+    if (s.readyState) {
         s.onreadystatechange = callback;
     }
-    document.body.appendChild(s);
+    (document.body || document.documentElement).appendChild(s);
     })()`;
 
         document.getElementById('code').innerHTML = script;
         document.getElementById('bookmarklet').href = script.replace(/\s\s+/g, ' ');
     }
 
-    function displayExposedGremlins() {
+    function displayExposedFutterman() {
         console.log(
-            `Gremlins is available in your Console. Try gremlins.createHorde().unleash() to unleash the horde !`,
+            `Futterman is available in your Console. Try futterman.createHorde().unleash() to unleash the horde !`,
         );
     }
 
-    function exposeGremlins() {
+    function exposeFutterman() {
         const script = document.createElement('script');
         script.type = 'text/javascript';
-        script.src = 'https://unpkg.com/gremlins.js';
-        script.addEventListener('load', displayExposedGremlins, false);
-        document.body.appendChild(script);
+        script.src = 'https://unpkg.com/futterman.js@2.2.1/dist/futterman.min.js';
+        script.addEventListener('load', displayExposedFutterman, false);
+        script.addEventListener('error', function () {
+            console.error("Futterman.js bookmarklet: failed to load bundle from unpkg CDN.");
+        }, false);
+        (document.body || document.documentElement).appendChild(script);
     }
 
     document.getElementById('gremlins-form').addEventListener('input', setBookmarkletScript);
 
-    exposeGremlins();
+    exposeFutterman();
     setBookmarkletScript();
 </script>
 

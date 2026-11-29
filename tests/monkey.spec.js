@@ -2,25 +2,25 @@ const { test, expect } = require('@playwright/test');
 
 const seed = 'monkey-seed';
 
-// All horde logic must run inside the browser: window.gremlins (Chance,
+// All horde logic must run inside the browser: window.futterman (Chance,
 // createHorde, species, mogwais, strategies) cannot cross the Node/browser
 // serialization boundary, so the horde is created and unleashed in one
 // page.evaluate call.
 async function unleashHorde(page) {
     return page.evaluate((hordeSeed) => {
-        const gremlins = window.gremlins;
-        const horde = gremlins.createHorde({
+        const futterman = window.futterman;
+        const horde = futterman.createHorde({
             species: [
-                gremlins.species.clicker(),
-                gremlins.species.formFiller(),
-                gremlins.species.toucher(),
-                gremlins.species.scroller(),
-                gremlins.species.typer(),
+                futterman.species.clicker(),
+                futterman.species.formFiller(),
+                futterman.species.toucher(),
+                futterman.species.scroller(),
+                futterman.species.typer(),
             ],
-            mogwais: [gremlins.mogwais.alert(), gremlins.mogwais.fps(), gremlins.mogwais.gizmo()],
-            strategies: [gremlins.strategies.distribution({ nb: 300, delay: 5 })],
+            mogwais: [futterman.mogwais.alert(), futterman.mogwais.fps(), futterman.mogwais.gizmo()],
+            strategies: [futterman.strategies.distribution({ nb: 300, delay: 5 })],
             window: window,
-            randomizer: new gremlins.Chance(hordeSeed),
+            randomizer: new futterman.Chance(hordeSeed),
         });
         return horde.unleash();
     }, seed);
@@ -28,19 +28,19 @@ async function unleashHorde(page) {
 
 async function stopHorde(page) {
     return page.evaluate(async (hordeSeed) => {
-        const gremlins = window.gremlins;
-        const horde = gremlins.createHorde({
+        const futterman = window.futterman;
+        const horde = futterman.createHorde({
             species: [
-                gremlins.species.clicker(),
-                gremlins.species.formFiller(),
-                gremlins.species.toucher(),
-                gremlins.species.scroller(),
-                gremlins.species.typer(),
+                futterman.species.clicker(),
+                futterman.species.formFiller(),
+                futterman.species.toucher(),
+                futterman.species.scroller(),
+                futterman.species.typer(),
             ],
-            mogwais: [gremlins.mogwais.alert(), gremlins.mogwais.fps(), gremlins.mogwais.gizmo()],
-            strategies: [gremlins.strategies.distribution({ nb: 300, delay: 5 })],
+            mogwais: [futterman.mogwais.alert(), futterman.mogwais.fps(), futterman.mogwais.gizmo()],
+            strategies: [futterman.strategies.distribution({ nb: 300, delay: 5 })],
             window: window,
-            randomizer: new gremlins.Chance(hordeSeed),
+            randomizer: new futterman.Chance(hordeSeed),
         });
         const promise = horde.unleash();
         horde.stop();

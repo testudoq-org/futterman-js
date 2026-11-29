@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-This repository is a fork of [marmelab/gremlins.js](https://github.com/marmelab/gremlins.js)
-used for dogfooding the library. Fixes are applied to the latest `master`.
+This repository is `futterman.js`, an independent fork of [marmelab/gremlins.js](https://github.com/marmelab/gremlins.js).
+Fixes are applied to the latest `master`.
 
 | Version | Supported |
 | ------- | --------- |
@@ -18,6 +18,15 @@ public issue. Include reproduction steps and the affected version.
 
 We aim to acknowledge a report within 5 working days and to ship a fix or a
 documented mitigation within 30 days, depending on severity.
+
+## Bookmarklet security considerations
+
+The `futterman.js` bookmarklet loads its bundle from the unpkg CDN
+(`https://unpkg.com/futterman.js@2.2.1/dist/futterman.min.js`). It may not work
+on sites with restrictive `script-src` Content Security Policy headers, and no
+attempt is made to bypass such policies. Subresource Integrity (SRI) is not used;
+the version pin is the baseline supply-chain protection. If the CDN is
+unavailable, the bookmarklet logs an actionable error to the console.
 
 ## Known residual risks
 

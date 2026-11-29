@@ -1,8 +1,8 @@
 {
-    "name": "gremlins.js",
-    "version": "2.2.0",
+    "name": "futterman.js",
+    "version": "2.2.1",
     "description": "A monkey testing library written in JavaScript, for Node.js and the browser. Use it to check the robustness of web applications by unleashing a horde of undisciplined gremlins.",
-    "main": "dist/gremlins.min.js",
+    "main": "dist/futterman.min.js",
     "files": [
         "dist"
     ],
@@ -26,21 +26,21 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/marmelab/gremlins.js"
+        "url": "https://github.com/testudoq-org/futterman-js"
     },
     "keywords": [
         "monkey",
         "test",
         "testing",
         "stress",
-        "gremlin"
+        "futterman"
     ],
-    "author": "Francois Zaninotto",
+    "author": "testudoq <stephenhstewart@gmail.com>",
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/marmelab/gremlins.js/issues"
+        "url": "https://github.com/testudoq-org/futterman-js/issues"
     },
-    "homepage": "https://github.com/marmelab/gremlins.js",
+    "homepage": "https://github.com/testudoq-org/futterman-js",
     "devDependencies": {
         "@babel/core": "^7.29.0",
         "@babel/eslint-parser": "^7.29.0",

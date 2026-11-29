@@ -11,7 +11,7 @@ Please fill out the information below to expedite the review and (hopefully)
 merge of your pull request!
 -->
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is futterman.js, an independent fork of marmelab/gremlins.js and is not an MV3 application.
 
 <!-- What changes are being made? (What feature/bug is being fixed here?) -->
 

@@ -1,8 +1,26 @@
 # Changelog
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is `futterman.js`, an independent fork of marmelab/gremlins.js and is not an MV3 application.
+
+**Provenance:** futterman.js is an independent fork of marmelab/gremlins.js. It retains the original MIT license and attribution to the original authors. Releases prior to 2.2.1 are upstream marmelab/gremlins.js releases; releases from 2.2.1 onward are independent futterman.js releases. This project is independently maintained and is not affiliated with or endorsed by marmelab.
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+## [2.2.1](https://github.com/testudoq-org/futterman-js/compare/v2.2.0...v2.2.1) (2026-11-29)
+
+### Changed
+
+- Rename package from `gremlins.js` to `futterman.js`
+- UMD global `gremlins` → `futterman`
+- Bundle output `gremlins.min.js` → `futterman.min.js`
+- Bookmarklet CDN URL updated to unpkg `futterman.js@2.2.1/dist/futterman.min.js`
+- Bookmarklet stylesheet renamed `gremlins-80s.css` → `futterman-80s.css` (cache-bust `v=14`)
+- All documentation, tests, and agent configuration updated to `futterman` API
+- Legacy global `window.gremlins` intentionally unsupported (clean break)
+
+### Dependencies
+
+- No runtime dependency changes
 
 ## [2.2.0](https://github.com/marmelab/gremlins.js/compare/v2.1.1...v2.2.0) (2020-07-21)
 

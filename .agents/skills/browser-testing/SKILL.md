@@ -3,7 +3,7 @@ name: browser-testing
 description: Run or add browser-level smoke tests, including loading an unpacked extension, checking injected UI and framed-page rendering. Use when verify needs UI or end-to-end evidence for a SPEC item.
 ---
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is futterman.js, an independent fork of marmelab/gremlins.js and is not an MV3 application.
 
 # Skill: Browser testing
 

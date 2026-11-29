@@ -3,7 +3,7 @@ name: unit-testing
 description: Run or add unit tests for pure logic, helpers, message handlers and URL builders, then report pass or fail evidence. Use when verify or implement needs unit-level proof for a SPEC item.
 ---
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is futterman.js, an independent fork of marmelab/gremlins.js and is not an MV3 application.
 
 # Skill: Unit testing
 

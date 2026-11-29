@@ -1,25 +1,25 @@
 # Contribution
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is `futterman.js`, an independent fork of marmelab/gremlins.js and is not an MV3 application.
 
-Yeay! You want to contribute to gremlins.js. That's amazing!
+Yeay! You want to contribute to futterman.js. That's amazing!
 To smoothen everyone's experience involved with the project please take note of the following guidelines and rules.
 
 ## Found an Issue?
 
-Thank you for reporting any issues you find. We do our best to test and make gremlins.js as solid as possible, but any reported issue is a real help.
+Thank you for reporting any issues you find. We do our best to test and make futterman.js as solid as possible, but any reported issue is a real help.
 
 Please follow these guidelines when reporting issues:
 
 - Tag your issue with the tag `bug`
 - Provide a short summary of what you are trying to do
 - Provide the log of the encountered error if applicable
-- Provide the exact version of gremlins.js. Check `npm ls gremlins.js` when in doubt
+- Provide the exact version of futterman.js. Check `npm ls futterman.js` when in doubt
 - Be awesome and consider contributing a [pull request](#want-to-contribute)
 
 ## Want to contribute?
 
-You consider contributing changes to gremlins.js – we dig that!
+You consider contributing changes to futterman.js – we dig that!
 Please consider these guidelines when filing a pull request:
 
 - Follow the [Coding Rules](#coding-rules)
@@ -35,14 +35,14 @@ Please consider these guidelines when filing a pull request:
 
 ## Coding Rules
 
-To keep the code base of gremlins.js neat and tidy the following rules apply to every change
+To keep the code base of futterman.js neat and tidy the following rules apply to every change
 
 - `eslint` and `prettier` is king, use `make lint` and `make format`
 - Be awesome
 
 ## Commit Rules
 
-To help everyone with understanding the commit history of gremlins.js the following commit rules are enforced. We follow the [conventional commit messages](https://www.conventionalcommits.org/en/v1.0.0/) convention in order to automate CHANGELOG generation and to automate semantic versioning.
+To help everyone with understanding the commit history of futterman.js the following commit rules are enforced. We follow the [conventional commit messages](https://www.conventionalcommits.org/en/v1.0.0/) convention in order to automate CHANGELOG generation and to automate semantic versioning.
 
 For example:
 

@@ -9,7 +9,7 @@ permission:
         'specs/**': deny
 ---
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is futterman.js, an independent fork of marmelab/gremlins.js and is not an MV3 application.
 
 You are in implement mode.
 

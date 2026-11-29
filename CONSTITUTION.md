@@ -1,6 +1,6 @@
 # Constitution
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is futterman.js, an independent fork of marmelab/gremlins.js and is not an MV3 application.
 
 Shared rules for every mode and skill. Keep this file short and stable.
 

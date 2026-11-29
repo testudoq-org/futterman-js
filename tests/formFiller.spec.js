@@ -2,16 +2,16 @@ const { test, expect } = require('@playwright/test');
 
 const seed = 'formFiller';
 
-// The horde must run inside the browser (window.gremlins cannot cross the
+// The horde must run inside the browser (window.futterman cannot cross the
 // Node/browser boundary), so createHorde + unleash happen in one evaluate call.
 async function unleashFormFiller(page) {
     return page.evaluate((hordeSeed) => {
-        const gremlins = window.gremlins;
-        const horde = gremlins.createHorde({
-            species: [gremlins.species.formFiller()],
-            strategies: [gremlins.strategies.bySpecies({ nb: 10 })],
+        const futterman = window.futterman;
+        const horde = futterman.createHorde({
+            species: [futterman.species.formFiller()],
+            strategies: [futterman.strategies.bySpecies({ nb: 10 })],
             window: window,
-            randomizer: new gremlins.Chance(hordeSeed),
+            randomizer: new futterman.Chance(hordeSeed),
         });
         return horde.unleash();
     }, seed);
@@ -21,12 +21,12 @@ const seedExtended = 'formFillerExtended';
 
 async function unleashFormFillerExtended(page) {
     return page.evaluate((hordeSeed) => {
-        const gremlins = window.gremlins;
-        const horde = gremlins.createHorde({
-            species: [gremlins.species.formFiller()],
-            strategies: [gremlins.strategies.bySpecies({ nb: 10 })],
+        const futterman = window.futterman;
+        const horde = futterman.createHorde({
+            species: [futterman.species.formFiller()],
+            strategies: [futterman.strategies.bySpecies({ nb: 10 })],
             window: window,
-            randomizer: new gremlins.Chance(hordeSeed),
+            randomizer: new futterman.Chance(hordeSeed),
         });
         return horde.unleash();
     }, seedExtended);

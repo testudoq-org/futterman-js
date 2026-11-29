@@ -3,7 +3,7 @@ name: static-analysis
 description: Run lint and static-analysis scanners on changed files and report issue counts and rule ids. Use when verify needs hygiene evidence or a SPEC item requires a clean static pass.
 ---
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is futterman.js, an independent fork of marmelab/gremlins.js and is not an MV3 application.
 
 # Skill: Static analysis
 

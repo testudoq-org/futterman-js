@@ -12,7 +12,7 @@ const umd = [
     {
         input: 'src/index.js',
         output: {
-            name: 'gremlins',
+            name: 'futterman',
             file: pkg.main,
             format: 'umd',
             sourcemap: isProduction,

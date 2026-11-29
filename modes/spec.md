@@ -1,6 +1,6 @@
 # Mode: Spec
 
-> This repository is a fork of marmelab/gremlins.js and is not an MV3 application.
+> This repository is futterman.js, an independent fork of marmelab/gremlins.js and is not an MV3 application.
 
 Clarify what "done" means and keep the living SPEC accurate. Do not implement features in this mode.
 
