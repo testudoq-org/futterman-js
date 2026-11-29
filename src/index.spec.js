@@ -327,11 +327,15 @@ describe('index', () => {
             expect(species).toHaveProperty('formFiller');
             expect(species).toHaveProperty('scroller');
             expect(species).toHaveProperty('typer');
+            expect(species).toHaveProperty('stripe');
+            expect(species).toHaveProperty('mohawk');
+            expect(species).toHaveProperty('electric');
+            expect(species).toHaveProperty('daffy');
         });
 
         it('should export allSpecies as array of instantiated species', () => {
             expect(Array.isArray(allSpecies)).toBe(true);
-            expect(allSpecies.length).toBe(5);
+            expect(allSpecies.length).toBe(9);
             allSpecies.forEach((specie) => {
                 expect(typeof specie).toBe('function');
             });

@@ -7,6 +7,7 @@ Fixes are applied to the latest `master`.
 
 | Version | Supported |
 | ------- | --------- |
+| 3.0.x   | yes       |
 | 2.2.x   | yes       |
 | < 2.2   | no        |
 
@@ -22,7 +23,7 @@ documented mitigation within 30 days, depending on severity.
 ## Bookmarklet security considerations
 
 The `futterman.js` bookmarklet loads its bundle from the unpkg CDN
-(`https://unpkg.com/futterman.js@2.2.1/dist/futterman.min.js`). It may not work
+(`https://unpkg.com/futterman.js@3.0.0/dist/futterman.min.js`). It may not work
 on sites with restrictive `script-src` Content Security Policy headers, and no
 attempt is made to bypass such policies. Subresource Integrity (SRI) is not used;
 the version pin is the baseline supply-chain protection. If the CDN is
@@ -51,6 +52,14 @@ running gremlins against a real (non-test) page.
   at random coordinates and can submit forms, delete data, or navigate. Restrict
   targets with a `canClick` predicate, e.g. `canClick: (el) => !el.closest('form')`
   (SPEC-SEC-03).
+- **Targeted destructive clicks (mohawk):** the mohawk deliberately finds and
+  clicks controls whose text or `aria-label` matches destructive patterns
+  (`delete`, `remove`, `reset`, `clear`, `logout`, `cancel`, `discard`, …), which
+  can trigger irreversible actions on a real page. Narrow `destructivePatterns`
+  and/or supply a `canClick` predicate to restrict targets. When `confirmDialogs`
+  is `true` the mohawk temporarily overrides `window.confirm` to auto-accept native
+  confirmation dialogs for the duration of a single attack (the original is
+  restored immediately afterwards); leave it `false` to keep dialogs blocking.
 - **Native dialog neutralization (alert mogwai):** the alert mogwai overrides
   `window.alert`/`confirm`/`prompt` for the duration of an attack, suppressing
   real browser dialogs. The originals are restored by `alertMogwai.cleanUp()`

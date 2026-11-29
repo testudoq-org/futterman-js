@@ -1,3 +1,5 @@
+// TODO(3.0.0): a future "futterman" stats mogwai could live alongside gizmo,
+// reporting aggregate species activity. Gizmo itself stays the existing mogwai.
 const defaultConfig = { maxErrors: 10 };
 
 export default (userConfig) =>

@@ -15,6 +15,10 @@ describe('futterman.js bundle contract', () => {
                 formFiller: expect.any(Function),
                 scroller: expect.any(Function),
                 typer: expect.any(Function),
+                stripe: expect.any(Function),
+                mohawk: expect.any(Function),
+                electric: expect.any(Function),
+                daffy: expect.any(Function),
             });
         });
 
@@ -40,7 +44,7 @@ describe('futterman.js bundle contract', () => {
 
         it('exposes allSpecies array', () => {
             expect(Array.isArray(futterman.allSpecies)).toBe(true);
-            expect(futterman.allSpecies).toHaveLength(5);
+            expect(futterman.allSpecies).toHaveLength(9);
         });
 
         it('exposes allMogwais array', () => {

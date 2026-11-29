@@ -6,6 +6,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.0.0](https://github.com/testudoq-org/futterman-js/compare/v2.2.1...v3.0.0) (2026-11-29)
+
+### Features
+
+- add four new gremlin species under `src/species/`: `stripe` (compound micro-attacker), `mohawk` (destructive clicker), `electric` (event storm), `daffy` (chaotic input)
+- export the new species via `futterman.species` and `futterman.allSpecies` (now length 9); the default horde still uses only the original five species
+- bookmarklet species picker includes the new species; bundle pin bumped to `futterman.js@3.0.0`
+
+### Documentation
+
+- README species list and API summary updated with the four new species
+- SECURITY.md residual-risk note for Mohawk destructive clicks and `confirmDialogs`
+- SPEC-300 scaffolding items added
+
+### Notes
+
+- No runtime dependency changes
+- Default horde behaviour is unchanged; existing consumer code is unaffected
+
 ## [2.2.1](https://github.com/testudoq-org/futterman-js/compare/v2.2.0...v2.2.1) (2026-11-29)
 
 ### Changed

@@ -1,0 +1,23 @@
+<!doctype html>
+
+<html>
+    <head>
+        <script src="/dist/futterman.min.js"></script>
+    </head>
+    <body>
+        <input type="text" id="text" />
+        <textarea id="textarea"></textarea>
+        <select id="select">
+            <option value="one">one</option>
+            <option value="two">two</option>
+            <option value="three">three</option>
+        </select>
+        <input type="checkbox" id="checkbox" />
+        <input type="radio" id="radio" name="group" />
+        <a href="#" id="link">a link</a>
+        <button id="normal-button">a button</button>
+        <button id="destructive-button">Delete</button>
+        <div id="sentinel">not clicked</div>
+        <button id="sentinel-button" onclick="document.getElementById('sentinel').textContent = 'OK'">sentinel</button>
+    </body>
+</html>

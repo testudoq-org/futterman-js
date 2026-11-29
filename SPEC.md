@@ -254,6 +254,85 @@ Source of behaviour: `src/` futterman.js library, exercised through the publishe
 - [x] Background is static (no animation); `prefers-reduced-motion: reduce` does not alter the background, so `opacity: 0.6` applies for all users
 - [x] No elements added inside `#gremlins-form` or `#code`; no layout shift
 
+## SPEC-300: 3.0.0 species scaffolding
+
+Additive scaffolding for the 3.0.0 release line. No version bump, no changelog
+entry, default horde unchanged.
+
+### SPEC-300-01: four new species files follow the established factory pattern
+
+- [x] `src/species/stripe.js`, `mohawk.js`, `electric.js`, `daffy.js` each export a
+      default factory `(userConfig = {}) => ({ logger, randomizer, window }) => () => {}`
+- [x] Each provides sensible defaults, a `canX`/`preferX` predicate, and a `showAction`
+      with a distinct colour/label (stripe=purple S, mohawk=crimson M, electric=cyan E, daffy=gold D)
+- **Evidence:** files present under `src/species/`; `npm run lint` clean.
+
+### SPEC-300-02: index exports new species; default horde unchanged
+
+- [x] `src/index.js` imports the four factories and adds them to the `species` object
+- [x] `defaultConfig.species` still uses only the original five species
+- **Evidence:** `src/index.js` `species` object lists 9 species; `defaultConfig.species` unchanged.
+
+### SPEC-300-03: unit tests for each new species
+
+- [x] `stripe.spec.js`, `mohawk.spec.js`, `electric.spec.js`, `daffy.spec.js` mirror the
+      existing species test style (log, showAction on/off, predicate retry/give-up, happy path)
+- **Evidence:** `npm test` passes including the four new suites.
+
+### SPEC-300-04: public API surface checks updated
+
+- [x] `src/bundle.contract.spec.js` and `src/index.spec.js` assert the four new species and
+      `allSpecies` length 9
+- **Evidence:** `npm run build` then `npm test` pass.
+
+### SPEC-300-05: docs updated; no version bump
+
+- [x] `README.md` lists the four new species; `SECURITY.md` documents Mohawk destructive
+      clicks and `confirmDialogs`
+- [x] `package.json` version and `CHANGELOG.md` untouched
+- **Evidence:** `git diff` shows no change to `package.json` version or `CHANGELOG.md`.
+
+### SPEC-300-06: per-species edge-case unit tests
+
+- [x] `stripe` fill/scroll/type micro-action branches; `electric` zero-event and
+      `eventTypes` subset; `daffy` radio path, empty `select`, `maxLength` boundary
+- **Evidence:** `npm test -- src/species` → 9 suites / 99 tests pass.
+
+### SPEC-300-07: Playwright e2e for the new species
+
+- [x] `tests/pages/species.html` fixture + `tests/new-species.spec.js` (no uncaught
+      exceptions; page responsive after attack)
+- **Evidence:** `npm run playwright:run` → 20 tests pass (chromium + firefox).
+
+### SPEC-300-08: bookmarklet updates
+
+- [x] Four new species added to the bookmarklet picker; bundle pin bumped to
+      `futterman.js@3.0.0` (picker + `exposeFutterman`)
+- **Evidence:** `bookmarklet/index.html` species checkboxes + `speciesNames`; pin `3.0.0`.
+- **Note:** the CDN pin resolves only after `npm publish` of 3.0.0; publish must precede
+  the gh-pages deploy.
+
+### SPEC-300-09: duplicate scan
+
+- [x] `npm run dry` executed; no duplication introduced by the 3.0.0 species. The single
+      flagged pair (`src/index.spec.js` / `src/strategies/distribution.spec.js`) is pre-existing.
+- **Evidence:** `npm run dry` → 1 pre-existing pair, none in `src/species/`.
+
+### SPEC-300-10: release bump
+
+- [x] `package.json` → `3.0.0`; `package-lock.json` name/version aligned; `CHANGELOG.md`
+      3.0.0 entry; `SECURITY.md` supported-versions table updated
+- **Evidence:** `package.json` version `3.0.0`; build/test/lint/e2e green.
+
+### SPEC-300-11: merge
+
+- [ ] Mark PR #9 ready for review and merge into `release/3.0.0` (release action —
+      requires explicit confirmation; not performed automatically)
+- **Evidence:** pending.
+
+---
+
 ## Next implement target
 
-None — migration to futterman.js complete.
+None — 3.0.0 scaffolding and follow-up (SPEC-300-01..10) complete. Remaining: confirm and
+merge PR #9 (SPEC-300-11), then `npm publish` 3.0.0 and deploy the gh-pages bookmarklet.
