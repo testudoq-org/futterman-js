@@ -35,3 +35,18 @@ body {
 .code-title {
     text-align: center;
 }
+
+.species-intro {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0 0 12px 0;
+    text-align: center;
+}
+
+.species-desc {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+    margin-left: 24px;
+}
