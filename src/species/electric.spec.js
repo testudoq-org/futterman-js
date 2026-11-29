@@ -59,6 +59,16 @@ describe('electric', () => {
         expect(setTimeout).toHaveBeenCalledTimes(2);
     });
 
+    it('should run the showAction timers and remove the signal element', () => {
+        const species = electric({ eventsPerBurst: 1, burstCount: 1 })(config);
+
+        species();
+
+        setTimeout.mock.calls.forEach(([fn]) => fn());
+
+        expect(document.getElementsByTagName('div')).toHaveLength(0);
+    });
+
     it('should dispatch resize events on the window', () => {
         const windowSpy = jest.spyOn(window, 'dispatchEvent');
         const buttonSpy = jest.spyOn(button, 'dispatchEvent');

@@ -65,6 +65,16 @@ describe('stripe', () => {
         expect(setTimeout).toHaveBeenNthCalledWith(2, expect.any(Function), 50);
     });
 
+    it('should run the showAction timers and remove the signal element', () => {
+        const species = stripe()(config);
+
+        species();
+
+        setTimeout.mock.calls.forEach(([fn]) => fn());
+
+        expect(document.getElementsByTagName('div')).toHaveLength(0);
+    });
+
     it('should perform maxActionsPerAttack micro-actions', () => {
         const dispatchSpy = jest.spyOn(button, 'dispatchEvent');
         const species = stripe({ maxActionsPerAttack: 4, showAction: false })(config);

@@ -66,6 +66,27 @@ describe('daffy', () => {
         expect(input.style.border).toBe('1px solid gold');
     });
 
+    it('should run the showAction timer and restore the border', () => {
+        const input = makeInput('text');
+        const species = daffy({ maxLength: 3 })(config);
+
+        species();
+
+        jest.runAllTimers();
+
+        expect(input.style.border).toBe('');
+    });
+
+    it('should update the value tracker when the element has one', () => {
+        const input = makeInput('text');
+        input._valueTracker = { setValue: jest.fn() };
+        const species = daffy({ showAction: false, maxLength: 3 })(config);
+
+        species();
+
+        expect(input._valueTracker.setValue).toHaveBeenCalled();
+    });
+
     it('should cap the chaos string at maxLength', () => {
         const input = makeInput('text');
         const species = daffy({ showAction: false, maxLength: 5 })(config);

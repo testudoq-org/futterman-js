@@ -70,6 +70,17 @@ describe('mohawk', () => {
         expect(setTimeout).toHaveBeenCalledTimes(2);
     });
 
+    it('should run the showAction timers and remove the signal element', () => {
+        makeButton('Reset');
+        const species = mohawk()(config);
+
+        species();
+
+        setTimeout.mock.calls.forEach(([fn]) => fn());
+
+        expect(document.getElementsByTagName('div')).toHaveLength(0);
+    });
+
     it('should match a destructive element by its text', () => {
         const button = makeButton('Remove account');
         const dispatchSpy = jest.spyOn(button, 'dispatchEvent');
