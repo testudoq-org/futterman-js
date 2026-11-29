@@ -58,8 +58,8 @@ Source of behaviour: `src/` futterman.js library, exercised through the publishe
 
 - [x] CI script includes `npm run build` before `npm run playwright:run`
 - [ ] CI passes
-- **Evidence:** CI script is `npm run test && npm run build && npx playwright install && npm run playwright:run`.
-- **Note:** CI run could not be executed locally; the config is in place to run headless Chromium and Firefox.
+- **Evidence:** `.github/workflows/ci.yml` runs `npm run build` before `npm run playwright:run` on every push to `master` and on PRs; the workflow installs Playwright browsers and runs the suite on Chromium and Firefox.
+- **Note:** CI config is in `.github/workflows/ci.yml` (headless Chromium and Firefox).
 
 ### SPEC-FUTTERMAN-06: Playwright suite runs on more than one browser
 
@@ -106,7 +106,7 @@ Source of behaviour: `src/` futterman.js library, exercised through the publishe
 ### SPEC-FUTTERMAN-13: CI runs both quality tools (non-blocking)
 
 - [x] CI script includes `npm run crap` and `npm run dry`
-- **Evidence:** CI script now includes `npm run crap || true` and `npm run dry || true`.
+- **Evidence:** `.github/workflows/ci.yml` runs `npm run crap || true` and `npm run dry || true` (non-blocking until v2.3.0).
 
 ---
 
