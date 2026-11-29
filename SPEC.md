@@ -233,8 +233,8 @@ Source of behaviour: `src/` gremlins.js library, exercised through the published
 ## SPEC-UI-15: rendercentral Stripe PNG used as subtle background on `.bookmarklet-container`
 
 - [x] Optimized WebP exists at `bookmarklet/icons/Stripe/stripe_gremlins_rendercentral.webp` (≤800 px wide, ≤400 KB); original PNG retained
-- [x] CSS `::before` rule on `.bookmarklet-container` with `background-image`, `background-size: cover`, `opacity: 0.06`, `z-index: -1`, `pointer-events: none`
-- [x] `prefers-reduced-motion: reduce` lowers background opacity to 0.02
+- [x] CSS `::before` rule on `.bookmarklet-container` with `background-image`, `background-size: cover`, `opacity: 0.6`, `z-index: -1`, `pointer-events: none`
+- [x] Background is static (no animation); `prefers-reduced-motion: reduce` does not alter the background, so `opacity: 0.6` applies for all users
 - [x] No elements added inside `#gremlins-form` or `#code`; no layout shift
 - **Evidence:** `bookmarklet/gremlins-80s.css` contains `.bookmarklet-container::before` rule; `npm run lint` and `npm run format -- --check` clean; WebP file present and ≤400 KB.
 
