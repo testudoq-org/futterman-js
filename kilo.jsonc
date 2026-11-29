@@ -1,4 +1,5 @@
 {
+  "$schema": "https://app.kilo.ai/config.json",
     // Loads the full constitution into every Kilo session, in addition to AGENTS.md.
     "instructions": ["CONSTITUTION.md"],
 }
