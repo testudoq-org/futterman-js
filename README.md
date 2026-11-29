@@ -90,7 +90,7 @@ This practice, also known as [Monkey testing](http://en.wikipedia.org/wiki/Monke
 futterman.js provides a `futterman` global (UMD bundle) and a CommonJS/ESM entry point (`dist/futterman.min.js`) exposing:
 
 - `futterman.createHorde(config)` — build and unleash a horde
-- `futterman.species` — clicker, toucher, formFiller, scroller, typer
+- `futterman.species` — clicker, toucher, formFiller, scroller, typer, stripe, mohawk, electric, daffy
 - `futterman.mogwais` — alert, fps, gizmo
 - `futterman.strategies` — distribution, bySpecies, allTogether
 - `futterman.Chance` — seeded randomizer
@@ -250,6 +250,10 @@ To add just the mogwais you want, use the `mogwai` configuration and `allMogwais
 - [formFillerGremlin](src/species/formFiller.js) fills forms by entering data, selecting options, clicking checkboxes, etc
 - [scrollerGremlin](src/species/scroller.js) scrolls the viewport to reveal another part of the document
 - [typerGremlin](src/species/typer.js) types keys on the keyboard
+- [stripeGremlin](src/species/stripe.js) pack leader that performs 2–4 rapid micro-actions (click, fill, scroll, type) per attack, preferring interactive elements
+- [mohawkGremlin](src/species/mohawk.js) clicks destructive controls (delete, remove, reset, logout, …) and can optionally auto-accept confirmation dialogs
+- [electricGremlin](src/species/electric.js) fires rapid synthetic event bursts (pointer, key, focus/blur, resize, visibilitychange) to stress event handlers
+- [daffyGremlin](src/species/daffy.js) enters chaotic input (non-ASCII, emoji, RTL, zero-width, control chars) and toggles options in odd sequences
 - [alertMogwai](src/mogwais/alert.js) prevents calls to alert() from blocking the test
 - [fpsMogwai](src/mogwais/fps.js) logs the number of frames per seconds (FPS) of the browser
 - [gizmoMogwai](src/mogwais/gizmo.js) can stop the gremlins when they go too far

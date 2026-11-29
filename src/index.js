@@ -5,6 +5,10 @@ import toucher from './species/toucher';
 import formFiller from './species/formFiller';
 import scroller from './species/scroller';
 import typer from './species/typer';
+import stripe from './species/stripe';
+import mohawk from './species/mohawk';
+import electric from './species/electric';
+import daffy from './species/daffy';
 
 import alert from './mogwais/alert';
 import fps from './mogwais/fps';
@@ -59,7 +63,7 @@ export const createHorde = (userConfig) => {
     };
 };
 
-export const species = { clicker, toucher, formFiller, scroller, typer };
+export const species = { clicker, toucher, formFiller, scroller, typer, stripe, mohawk, electric, daffy };
 export const allSpecies = Object.values(species).map((specie) => specie());
 export const mogwais = { alert, fps, gizmo };
 export const allMogwais = Object.values(mogwais).map((mogwai) => mogwai());
