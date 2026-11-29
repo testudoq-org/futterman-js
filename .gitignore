@@ -7,3 +7,11 @@ coverage
 
 # Local agent planning state
 .kilo/plans/
+
+# macOS metadata (no repo value)
+__MACOSX/
+.DS_Store
+Icon_
+
+# Icon pack source archives - track extracted files only
+*.zip
