@@ -22,7 +22,8 @@
         "playwright:open": "playwright test --ui",
         "playwright:run": "playwright test",
         "crap": "crap4js",
-        "dry": "dry4js src"
+        "dry": "dry4js src",
+        "ratchet:coverage": "node scripts/coverage-ratchet.js"
     },
     "repository": {
         "type": "git",

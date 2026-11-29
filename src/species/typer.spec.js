@@ -94,4 +94,28 @@ describe('typer', () => {
         expect(setTimeout).toHaveBeenNthCalledWith(1, expect.any(Function), 1000);
         expect(setTimeout).toHaveBeenNthCalledWith(2, expect.any(Function), 50);
     });
+
+    it('COV-07: typer calls initEvent when keyboardEvent.initEvent exists', () => {
+        const initEventSpy = jest.fn();
+        jest.spyOn(document, 'createEvent').mockImplementation(() => ({ initEvent: initEventSpy }));
+
+        const species = typer()(config);
+
+        species();
+
+        expect(initEventSpy).toHaveBeenCalledTimes(1);
+        expect(initEventSpy).toHaveBeenCalledWith('keypress', true, true);
+    });
+
+    it('COV-07: typer falls back to fireEvent when targetElement has no dispatchEvent', () => {
+        const fireEventSpy = jest.fn();
+        const noDispatchElement = () => ({ fireEvent: fireEventSpy });
+
+        const species = typer({ targetElement: noDispatchElement })(config);
+
+        species();
+
+        expect(fireEventSpy).toHaveBeenCalledTimes(1);
+        expect(fireEventSpy).toHaveBeenCalledWith('onkeypress', expect.objectContaining({ keyCode: 65 }));
+    });
 });

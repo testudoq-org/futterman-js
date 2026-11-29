@@ -6,11 +6,11 @@ title: 'Bug: '
 
 <!--
   Please provide a clear and concise description of what the bug is. Include
-  screenshots if needed. Please test using the latest version of the relevant
-  React packages to make sure your issue has not already been fixed.
+  screenshots if needed. Please test using the latest version of futterman.js
+  to make sure your issue has not already been fixed.
 -->
 
-- `gremlins.js` version:
+- `futterman.js` version:
 - `node` version:
 - `npm` (or `yarn`) version:
 - browser version:

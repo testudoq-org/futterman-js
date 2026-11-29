@@ -31,7 +31,5 @@ merge of your pull request!
 
 - [ ] Documentation added to the README.md file
 - [ ] Tests
-- [ ] Typescript definitions updated
-- [ ] RFR, Ready for review label
 
 <!-- feel free to add additional comments -->

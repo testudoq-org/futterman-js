@@ -38,8 +38,9 @@ running gremlins against a real (non-test) page.
   advisories, all in dev-only transitive dependencies (jest, glob, babel). No
   semver-compatible security upgrades are available; the remaining updates are
   breaking majors (Babel 8, ESLint 10) tracked separately. `npm audit` runs in CI
-  (`.travis.yml`) in non-blocking mode (`|| true`) while moderate dev-only
-  advisories remain.
+  (`.github/workflows/ci.yml`) with `--audit-level=high` so moderate dev-only
+  advisories are documented but non-blocking while high/critical advisories fail
+  the build.
 - **DOM XSS sink (typer):** the key signal is rendered with `textContent`
   (SPEC-SEC-01). No `innerHTML` assignment remains in `src/`.
 - **Password overwrite (formFiller):** `formFiller` fills

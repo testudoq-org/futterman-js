@@ -1,0 +1,72 @@
+{
+    "schema": 1,
+    "generatedAt": "2026-11-29T18:44:04Z",
+    "generatedFromCommit": "351dd9a69b11355d679a718a34efcf058507d3ba",
+    "generatedBy": "npm run test -- --coverage",
+    "tolerance": {
+        "statements": 0,
+        "branches": 0,
+        "functions": 0,
+        "lines": 0,
+        "count": 0
+    },
+    "global": {
+        "statements": { "pct": 97.83, "covered": 512, "total": 521 },
+        "branches": { "pct": 86.2, "covered": 100, "total": 116 },
+        "functions": { "pct": 94.53, "covered": 121, "total": 128 },
+        "lines": { "pct": 98.27, "covered": 512, "total": 521 }
+    },
+    "criticalModules": {
+        "src/index.js": {
+            "statements": { "pct": 100, "covered": 23, "total": 23 },
+            "branches": { "pct": null, "covered": 0, "total": 0, "note": "vacuous, no branches" },
+            "functions": { "pct": 100, "covered": 12, "total": 12 },
+            "lines": { "pct": 100, "covered": 23, "total": 23 }
+        },
+        "src/species/toucher.js": {
+            "statements": { "pct": 100, "covered": 119, "total": 119 },
+            "branches": { "pct": 93.33, "covered": 28, "total": 30 },
+            "functions": { "pct": 100, "covered": 25, "total": 25 },
+            "lines": { "pct": 100, "covered": 119, "total": 119 }
+        },
+        "src/species/formFiller.js": {
+            "statements": { "pct": 100, "covered": 78, "total": 78 },
+            "branches": { "pct": 94.44, "covered": 17, "total": 18 },
+            "functions": { "pct": 100, "covered": 17, "total": 17 },
+            "lines": { "pct": 100, "covered": 78, "total": 78 }
+        },
+        "src/strategies/distribution.js": {
+            "statements": { "pct": 97.06, "covered": 33, "total": 34 },
+            "branches": { "pct": 80, "covered": 8, "total": 10 },
+            "functions": { "pct": 85.71, "covered": 6, "total": 7 },
+            "lines": { "pct": 97.06, "covered": 33, "total": 34 }
+        },
+        "src/strategies/bySpecies.js": {
+            "statements": { "pct": 100, "covered": 18, "total": 18 },
+            "branches": { "pct": 100, "covered": 2, "total": 2 },
+            "functions": { "pct": 100, "covered": 4, "total": 4 },
+            "lines": { "pct": 100, "covered": 18, "total": 18 }
+        },
+        "src/mogwais/gizmo.js": {
+            "statements": { "pct": 100, "covered": 25, "total": 25 },
+            "branches": { "pct": 83.33, "covered": 5, "total": 6 },
+            "functions": { "pct": 100, "covered": 8, "total": 8 },
+            "lines": { "pct": 100, "covered": 25, "total": 25 }
+        },
+        "src/species/typer.js": {
+            "statements": { "pct": 96.36, "covered": 53, "total": 55 },
+            "branches": { "pct": 91.67, "covered": 11, "total": 12 },
+            "functions": { "pct": 77.78, "covered": 7, "total": 9 },
+            "lines": { "pct": 96.36, "covered": 53, "total": 55 }
+        }
+    },
+    "counts": {
+        "dryDuplicatePairs": 1,
+        "eslintErrors": 0
+    },
+    "notes": [
+        "Coverage is deterministic/seeded; tolerance is 0 pp for percentages and 0 for counts.",
+        "Baseline may only move up via an explicit PR with new evidence (see quality ratchet §4.3).",
+        "crap4js CRAP counts are deferred to v2.3.0 (beta tool, unverified threshold flag)."
+    ]
+}
