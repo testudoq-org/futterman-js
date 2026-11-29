@@ -103,4 +103,41 @@ describe('stripe', () => {
 
         expect(chanceMock.pick).not.toHaveBeenCalled();
     });
+
+    // Force a specific micro-action branch: the action list is the only
+    // 4-element array of functions passed to pick().
+    const pickAction = (index) => (arr) => {
+        if (Array.isArray(arr) && arr.length === 4 && typeof arr[0] === 'function') return arr[index];
+        return arr[0];
+    };
+
+    it('should fill the target element when the fill micro-action is chosen', () => {
+        chanceMock.pick = pickAction(1);
+        const species = stripe({ showAction: false, maxActionsPerAttack: 3 })(config);
+
+        species();
+
+        expect(button.value).toBe('xxx');
+    });
+
+    it('should scroll the window when the scroll micro-action is chosen', () => {
+        chanceMock.pick = pickAction(2);
+        const scrollSpy = jest.fn();
+        Object.defineProperty(window, 'scrollTo', { value: scrollSpy, writable: true });
+        const species = stripe({ showAction: false, maxActionsPerAttack: 3 })(config);
+
+        species();
+
+        expect(scrollSpy).toHaveBeenCalledTimes(3);
+    });
+
+    it('should type on the target element when the type micro-action is chosen', () => {
+        chanceMock.pick = pickAction(3);
+        const dispatchSpy = jest.spyOn(button, 'dispatchEvent');
+        const species = stripe({ showAction: false, maxActionsPerAttack: 3 })(config);
+
+        species();
+
+        expect(dispatchSpy).toHaveBeenCalledTimes(3);
+    });
 });

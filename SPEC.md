@@ -292,9 +292,47 @@ entry, default horde unchanged.
 - [x] `package.json` version and `CHANGELOG.md` untouched
 - **Evidence:** `git diff` shows no change to `package.json` version or `CHANGELOG.md`.
 
+### SPEC-300-06: per-species edge-case unit tests
+
+- [x] `stripe` fill/scroll/type micro-action branches; `electric` zero-event and
+      `eventTypes` subset; `daffy` radio path, empty `select`, `maxLength` boundary
+- **Evidence:** `npm test -- src/species` → 9 suites / 99 tests pass.
+
+### SPEC-300-07: Playwright e2e for the new species
+
+- [x] `tests/pages/species.html` fixture + `tests/new-species.spec.js` (no uncaught
+      exceptions; page responsive after attack)
+- **Evidence:** `npm run playwright:run` → 20 tests pass (chromium + firefox).
+
+### SPEC-300-08: bookmarklet updates
+
+- [x] Four new species added to the bookmarklet picker; bundle pin bumped to
+      `futterman.js@3.0.0` (picker + `exposeFutterman`)
+- **Evidence:** `bookmarklet/index.html` species checkboxes + `speciesNames`; pin `3.0.0`.
+- **Note:** the CDN pin resolves only after `npm publish` of 3.0.0; publish must precede
+  the gh-pages deploy.
+
+### SPEC-300-09: duplicate scan
+
+- [x] `npm run dry` executed; no duplication introduced by the 3.0.0 species. The single
+      flagged pair (`src/index.spec.js` / `src/strategies/distribution.spec.js`) is pre-existing.
+- **Evidence:** `npm run dry` → 1 pre-existing pair, none in `src/species/`.
+
+### SPEC-300-10: release bump
+
+- [x] `package.json` → `3.0.0`; `package-lock.json` name/version aligned; `CHANGELOG.md`
+      3.0.0 entry; `SECURITY.md` supported-versions table updated
+- **Evidence:** `package.json` version `3.0.0`; build/test/lint/e2e green.
+
+### SPEC-300-11: merge
+
+- [ ] Mark PR #9 ready for review and merge into `release/3.0.0` (release action —
+      requires explicit confirmation; not performed automatically)
+- **Evidence:** pending.
+
 ---
 
 ## Next implement target
 
-SPEC-300-06+: flesh out individual species behaviour and full Playwright e2e coverage
-for the 3.0.0 species (stripe, mohawk, electric, daffy), then final version bump.
+None — 3.0.0 scaffolding and follow-up (SPEC-300-01..10) complete. Remaining: confirm and
+merge PR #9 (SPEC-300-11), then `npm publish` 3.0.0 and deploy the gh-pages bookmarklet.

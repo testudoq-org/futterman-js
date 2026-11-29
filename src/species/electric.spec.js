@@ -119,4 +119,24 @@ describe('electric', () => {
         expect(canFireSpy).toHaveBeenCalledTimes(1);
         expect(dispatchSpy).toHaveBeenCalledTimes(2);
     });
+
+    it('should dispatch no events when eventsPerBurst is zero', () => {
+        const dispatchSpy = jest.spyOn(button, 'dispatchEvent');
+        const species = electric({ eventsPerBurst: 0, burstCount: 3, showAction: false })(config);
+
+        species();
+
+        expect(dispatchSpy).not.toHaveBeenCalled();
+    });
+
+    it('should dispatch a keydown event subset on the target element', () => {
+        const dispatchSpy = jest.spyOn(button, 'dispatchEvent');
+        const species = electric({ eventTypes: ['keydown'], eventsPerBurst: 2, burstCount: 2, showAction: false })(
+            config,
+        );
+
+        species();
+
+        expect(dispatchSpy).toHaveBeenCalledTimes(4);
+    });
 });

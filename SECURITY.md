@@ -7,6 +7,7 @@ Fixes are applied to the latest `master`.
 
 | Version | Supported |
 | ------- | --------- |
+| 3.0.x   | yes       |
 | 2.2.x   | yes       |
 | < 2.2   | no        |
 
@@ -22,7 +23,7 @@ documented mitigation within 30 days, depending on severity.
 ## Bookmarklet security considerations
 
 The `futterman.js` bookmarklet loads its bundle from the unpkg CDN
-(`https://unpkg.com/futterman.js@2.2.1/dist/futterman.min.js`). It may not work
+(`https://unpkg.com/futterman.js@3.0.0/dist/futterman.min.js`). It may not work
 on sites with restrictive `script-src` Content Security Policy headers, and no
 attempt is made to bypass such policies. Subresource Integrity (SRI) is not used;
 the version pin is the baseline supply-chain protection. If the CDN is

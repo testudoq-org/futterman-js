@@ -33,6 +33,22 @@
                         <input id="typer" name="typer" type="checkbox" checked />
                         <label for="typer">Typer</label>
                     </div>
+                    <div>
+                        <input id="stripe" name="stripe" type="checkbox" />
+                        <label for="stripe">Stripe</label>
+                    </div>
+                    <div>
+                        <input id="mohawk" name="mohawk" type="checkbox" />
+                        <label for="mohawk">Mohawk</label>
+                    </div>
+                    <div>
+                        <input id="electric" name="electric" type="checkbox" />
+                        <label for="electric">Electric</label>
+                    </div>
+                    <div>
+                        <input id="daffy" name="daffy" type="checkbox" />
+                        <label for="daffy">Daffy</label>
+                    </div>
                 </div>
                 <div>
                     <h2>Mogwais</h2>
@@ -84,7 +100,7 @@
 
 <script>
     function setBookmarkletScript() {
-        const speciesNames = ['clicker', 'toucher', 'formFiller', 'scroller', 'typer'];
+        const speciesNames = ['clicker', 'toucher', 'formFiller', 'scroller', 'typer', 'stripe', 'mohawk', 'electric', 'daffy'];
         const mogwaisNames = ['alert', 'fps', 'gizmo'];
         const strategiesNames = ['distribution', 'allTogether', 'bySpecies'];
         const species = speciesNames
@@ -121,7 +137,7 @@
         }).unleash();
     }
     var s = document.createElement("script");
-    s.src = "https://unpkg.com/futterman.js@2.2.1/dist/futterman.min.js";
+    s.src = "https://unpkg.com/futterman.js@3.0.0/dist/futterman.min.js";
     s.addEventListener("load", callback, false);
     s.addEventListener("error", function () {
         console.error("Futterman.js bookmarklet: failed to load bundle from unpkg CDN.");
@@ -145,7 +161,7 @@
     function exposeFutterman() {
         const script = document.createElement('script');
         script.type = 'text/javascript';
-        script.src = 'https://unpkg.com/futterman.js@2.2.1/dist/futterman.min.js';
+        script.src = 'https://unpkg.com/futterman.js@3.0.0/dist/futterman.min.js';
         script.addEventListener('load', displayExposedFutterman, false);
         script.addEventListener('error', function () {
             console.error("Futterman.js bookmarklet: failed to load bundle from unpkg CDN.");

@@ -1,6 +1,6 @@
 {
     "name": "futterman.js",
-    "version": "2.2.1",
+    "version": "3.0.0",
     "description": "A monkey testing library written in JavaScript, for Node.js and the browser. Use it to check the robustness of web applications by unleashing a horde of undisciplined gremlins.",
     "main": "dist/futterman.min.js",
     "files": [

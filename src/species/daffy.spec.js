@@ -141,4 +141,32 @@ describe('daffy', () => {
 
         expect(chanceMock.pick).not.toHaveBeenCalled();
     });
+
+    it('should toggle a radio an odd number of times', () => {
+        const radio = makeInput('radio');
+        const dispatchSpy = jest.spyOn(radio, 'dispatchEvent');
+        const species = daffy({ showAction: false })(config);
+
+        species();
+
+        expect(dispatchSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('should do nothing for a select with no options', () => {
+        const select = document.createElement('select');
+        document.body.appendChild(select);
+        const species = daffy({ showAction: false })(config);
+
+        expect(() => species()).not.toThrow();
+        expect(select.value).toBe('');
+    });
+
+    it('should cap the chaos string at a maxLength of one', () => {
+        const input = makeInput('text');
+        const species = daffy({ showAction: false, maxLength: 1 })(config);
+
+        species();
+
+        expect(input.value).toHaveLength(1);
+    });
 });

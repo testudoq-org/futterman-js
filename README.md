@@ -394,7 +394,7 @@ test('run futterman.js', async ({ page }) => {
 
 futterman.js is also available as a **bookmarklet**. Go to the [bookmarklet page](https://testudoq-org.github.io/futterman-js/), grab it, and unleash hordes on any web page.
 
-The bookmarklet lets you pick which species, mogwais, and strategies to include, then generates a `javascript:` bookmarklet you can drag to your bookmarks toolbar. Clicking it on any page loads the futterman.js bundle from the unpkg CDN (version-pinned to `futterman.js@2.2.1`) and unleashes the configured horde.
+The bookmarklet lets you pick which species, mogwais, and strategies to include, then generates a `javascript:` bookmarklet you can drag to your bookmarks toolbar. Clicking it on any page loads the futterman.js bundle from the unpkg CDN (version-pinned to `futterman.js@3.0.0`) and unleashes the configured horde.
 
 ## Examples
 
