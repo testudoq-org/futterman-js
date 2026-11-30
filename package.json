@@ -18,7 +18,7 @@
         "clear": "rimraf dist",
         "release": "standard-version",
         "deploy-gh-pages": "gh-pages --dist bookmarklet",
-        "predeploy": "npm run check:bookmarklet-version",
+        "predeploy-gh-pages": "npm run check:bookmarklet-version",
         "doctoc": "doctoc README.md",
         "playwright:open": "playwright test --ui",
         "playwright:run": "playwright test",

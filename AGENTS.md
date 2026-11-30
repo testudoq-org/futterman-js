@@ -67,7 +67,7 @@ npm run release
 # 3. Verify pins updated in commit
 git show --stat HEAD
 
-# 4. Deploy to gh-pages (predeploy hook verifies pins)
+# 4. Deploy to gh-pages (predeploy-gh-pages hook verifies pins)
 npm run deploy-gh-pages
 ```
 
@@ -82,7 +82,7 @@ npm run deploy-gh-pages
 | Local mutate (canonical)   | standard-version `postbump` → `bump-bookmarklet-version.js` | `npm run release`                         |
 | Local pre-check (fallback) | `preversion` hook                                           | direct `npm version`                      |
 | Local mutate (fallback)    | `version` hook                                              | direct `npm version` (bumps pins, stages) |
-| Local gate                 | `predeploy` hook                                            | `npm run deploy-gh-pages`                 |
+| Local gate                 | `predeploy-gh-pages` hook                                   | `npm run deploy-gh-pages`                 |
 | CI gate                    | `check:bookmarklet-version` in workflow                     | Every push/PR                             |
 | Human/agent docs           | `AGENTS.md`                                                 | Onboarding / release execution            |
 
