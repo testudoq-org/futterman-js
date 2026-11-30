@@ -38,11 +38,12 @@ The Stripe, Electric Gremlin, and Daffy icons from this pack embed base64-encode
 - **Optimized file:** `bookmarklet/icons/Stripe/stripe_gremlins_rendercentral.webp` (800×533, ~76 KB WebP)
 - **License status:** Written permission obtained from rendercentral for use as a background image in the distributed bookmarklet. DeviantArt "free to download" alone is not a redistribution license; explicit written permission was obtained from the artist.
 - **Underlying IP:** Stripe character owned by Warner Bros./Amblin Entertainment — derivative work; artist permission covers their derivative work only, does not imply Warner Bros. endorsement.
-- **Usage decision:** Used as a subtle decorative background on `.bookmarklet-container` via CSS `::before` pseudo-element (`background-size: cover`, `opacity: 0.06`, `z-index: -1`, `pointer-events: none`). Opacity reduced to 0.02 under `prefers-reduced-motion: reduce`. Original PNG retained alongside the optimized WebP.
+- **Usage decision:** Used as a subtle decorative background on `.bookmarklet-container` via CSS `::before` pseudo-element (`background-size: cover`, `opacity: 0.6`, `z-index: -1`, `pointer-events: none`). The background is static, so it is not altered under `prefers-reduced-motion: reduce`. Original PNG retained alongside the optimized WebP.
 
 ---
 
-## Gremlins.js
+## Gremlins.js (original library)
 
 - **Original library:** https://github.com/marmelab/gremlins.js
 - **License:** MIT
+- **Note:** This project is `futterman.js`, an independent fork of marmelab/gremlins.js. It retains the original MIT license and attribution to the original authors. This project is independently maintained and is not affiliated with or endorsed by marmelab.

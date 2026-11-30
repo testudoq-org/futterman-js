@@ -1,4 +1,4 @@
-/* gremlins-80s.css — 1980s arcade/CRT theme for the gremlins.js bookmarklet */
+/* futterman-80s.css — 1980s arcade/CRT theme for the futterman.js bookmarklet */
 /* Additive stylesheet: loaded after bookmarklet/index.css. */
 /* Layout-critical rules (body grid, form structure, IDs/classes) are left untouched. */
 
@@ -126,8 +126,8 @@ h2 {
     background-image: url('icons/Stripe/stripe_gremlins_rendercentral.webp');
     background-size: cover;
     background-position: center;
-    opacity: 0.5 !important;
-    z-index: 100 !important;
+    opacity: 0.6;
+    z-index: -1;
     pointer-events: none;
 }
 
@@ -252,8 +252,5 @@ h2 {
     .copy-code,
     #bookmarklet {
         transition: none !important;
-    }
-    .bookmarklet-container::before {
-        opacity: 0.01 !important;
     }
 }
