@@ -147,7 +147,7 @@
         }).unleash();
     }
     var s = document.createElement("script");
-    s.src = "https://unpkg.com/futterman.js@3.5.0/dist/futterman.min.js";
+    s.src = "https://unpkg.com/futterman.js@3.5.1/dist/futterman.min.js";
     s.addEventListener("load", callback, false);
     s.addEventListener("error", function () {
         console.error("Futterman.js bookmarklet: failed to load bundle from unpkg CDN.");
@@ -171,7 +171,7 @@
     function exposeFutterman() {
         const script = document.createElement('script');
         script.type = 'text/javascript';
-        script.src = 'https://unpkg.com/futterman.js@3.5.0/dist/futterman.min.js';
+        script.src = 'https://unpkg.com/futterman.js@3.5.1/dist/futterman.min.js';
         script.addEventListener('load', displayExposedFutterman, false);
         script.addEventListener('error', function () {
             console.error("Futterman.js bookmarklet: failed to load bundle from unpkg CDN.");
