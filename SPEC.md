@@ -332,7 +332,58 @@ entry, default horde unchanged.
 
 ---
 
+## SPEC-350: 3.5.0 lifecycle reliability and safety
+
+Additive work for the v3.5.0 release line. Defaults and public API unchanged unless noted.
+
+### SPEC-350-01: cleanup runs on all unleash paths
+
+- [x] `unleash` wraps strategy execution in try/finally so `cleansUps` run on normal completion, explicit stop, and rejection.
+- [x] Original rejection is preserved when a strategy rejects.
+- [x] Cleanup failures are reported separately and do not obscure the original error.
+- **Evidence:** `npm test` lifecycle suite passes.
+
+### SPEC-350-02: idempotent stop
+
+- [x] `stop()` is safe to call before, during, and after unleash.
+- [x] Repeated `stop()` calls do not throw or double-invoke cleanup.
+- **Evidence:** `npm test` lifecycle suite passes.
+
+### SPEC-350-03: mogwai global restoration on failure paths
+
+- [x] Each mogwai's `cleanUp` is invoked on failure paths, including `alert` restoring `window.alert/confirm/prompt`.
+- **Evidence:** `npm test` lifecycle suite passes.
+
+### SPEC-350-04: conservative safety preset (opt-in)
+
+- [x] Preset excludes password, hidden, disabled, inert, destructive, submit, navigation targets.
+- [x] Mohawk, Stripe, Daffy disabled by default in preset.
+- [x] Default horde and `defaultConfig` unchanged.
+- **Evidence:** `npm test` preset suite passes.
+
+### SPEC-350-05: destructive behaviour tests on controlled fixtures
+
+- [x] Controlled DOM fixtures cover delete/reset/logout/cancel/discard/clear/submit, password, hidden, disabled, inert, unlabelled, navigation.
+- [x] No real data destruction occurs.
+- **Evidence:** `npm run playwright:run` passes.
+
+### SPEC-350-06: seeded repeatability
+
+- [x] Seeded tests reproduce under controlled conditions; seed reported in diagnostics on failure.
+- **Evidence:** `npm test` + `npm run playwright:run` pass.
+
+### SPEC-350-07: package validation
+
+- [x] `npm run build` → `dist/futterman.min.js` + map; `window.futterman` defined, `window.gremlins` undefined.
+- [x] `npm pack` tarball installs in clean consumer; entry points load; metadata correct; no stale `gremlins` branding.
+- **Evidence:** consumer smoke test passes.
+
+### SPEC-350-08: documentation and CI
+
+- [x] README/API/safety/lifecycle/preset/randomness docs updated.
+- [x] CI covers new tests; pipeline reproducible.
+- **Evidence:** `npm run lint` clean; CI green.
+
 ## Next implement target
 
-None — 3.0.0 scaffolding and follow-up (SPEC-300-01..10) complete. Remaining: confirm and
-merge PR #9 (SPEC-300-11), then `npm publish` 3.0.0 and deploy the gh-pages bookmarklet.
+None — 3.5.0 lifecycle reliability and safety (SPEC-350-01..08) complete. Remaining: execute release (standard-version, tag, publish, gh-pages deploy).

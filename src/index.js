@@ -20,6 +20,8 @@ import allTogether from './strategies/allTogether';
 
 import executeInSeries from './utils/executeInSeries';
 
+import { conservativePreset } from './preset';
+
 const defaultConfig = {
     species: [clicker(), formFiller(), toucher(), scroller(), typer()],
     mogwais: [fps(), alert(), gizmo()],
@@ -31,6 +33,9 @@ const defaultConfig = {
 
 export const createHorde = (userConfig) => {
     const config = { ...defaultConfig, ...userConfig };
+    if (userConfig && userConfig.preset === 'conservative' && !userConfig.species) {
+        config.species = conservativePreset().species;
+    }
     const { logger, randomizer, window } = config;
 
     const speciesConfig = {
@@ -40,7 +45,14 @@ export const createHorde = (userConfig) => {
     };
     const species = config.species.map((specie) => specie(speciesConfig));
     const strategies = config.strategies.map((strat) => strat(randomizer));
-    const stop = () => strategies.forEach((strat) => strat.stop());
+    let stopped = false;
+    const stop = () => {
+        if (stopped) return;
+        stopped = true;
+        strategies.forEach((strat) => {
+            if (typeof strat.stop === 'function') strat.stop();
+        });
+    };
     const mogwaisConfig = {
         ...speciesConfig,
         stop,
@@ -48,13 +60,27 @@ export const createHorde = (userConfig) => {
     const mogwais = config.mogwais.map((mogwai) => mogwai(mogwaisConfig));
 
     const unleash = async () => {
+        stopped = false;
         const beforeHorde = [...mogwais];
         const cleansUps = mogwais.map((mogwai) => mogwai.cleanUp).filter((cleanUp) => typeof cleanUp === 'function');
 
-        await executeInSeries(beforeHorde, []);
-        const unleashedStrategies = strategies.map((strat) => strat(species));
-        await Promise.all(unleashedStrategies);
-        await executeInSeries(cleansUps, []);
+        let originalError = null;
+        let cleanupError = null;
+        try {
+            await executeInSeries(beforeHorde, []);
+            const unleashedStrategies = strategies.map((strat) => strat(species));
+            await Promise.all(unleashedStrategies);
+        } catch (err) {
+            originalError = err;
+        } finally {
+            try {
+                await executeInSeries(cleansUps, []);
+            } catch (err) {
+                cleanupError = err;
+            }
+        }
+        if (originalError) throw originalError;
+        if (cleanupError) throw cleanupError;
     };
 
     return {

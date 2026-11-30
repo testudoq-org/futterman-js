@@ -60,6 +60,10 @@
   - [Executing Code Before or After The Attack](#executing-code-before-or-after-the-attack)
   - [Setting Up a Strategy](#setting-up-a-strategy)
   - [Stopping The Attack](#stopping-the-attack)
+  - [Conservative Safety Preset](#conservative-safety-preset)
+  - [Lifecycle Reliability](#lifecycle-reliability)
+  - [Seeded Repeatability](#seeded-repeatability)
+  - [Package Validation](#package-validation)
   - [Customizing The Logger](#customizing-the-logger)
   - [Cypress](#cypress)
   - [Playwright](#playwright)
@@ -117,7 +121,7 @@ This library has `dependencies` listings for `chance`.
 Load the built UMD bundle in a `<script>` tag. It exposes the `futterman` global:
 
 ```html
-<script src="https://unpkg.com/futterman.js@2.2.1/dist/futterman.min.js"></script>
+<script src="https://unpkg.com/futterman.js@3.5.0/dist/futterman.min.js"></script>
 <script>
     const horde = futterman.createHorde();
     horde.unleash();
@@ -330,6 +334,77 @@ You can also use another strategy. A strategy is just a function expecting one p
 
 The horde can stop the attack in case of emergency using the `horde.stop()` method Gizmo uses this method to prevent further damages to the application after 10 errors, and you can use it, too, if you don't want the attack to continue.
 
+### Conservative Safety Preset
+
+futterman.js provides a **conservative safety preset** that can be enabled to reduce the risk of destructive actions during testing. This preset is opt-in and does not affect the default horde behavior.
+
+```js
+const horde = futterman.createHorde({
+    preset: 'conservative',
+});
+horde.unleash();
+```
+
+When the conservative preset is enabled:
+
+- **Excluded click targets**: The clicker will not click on elements that are:
+    - Password fields (`input[type="password"]`)
+    - Hidden elements (`type="hidden"`, `display: none`, `visibility: hidden`, `hidden` attribute)
+    - Disabled elements (`disabled` attribute)
+    - Inert elements (`inert` attribute)
+    - Destructive controls (buttons/links with text matching delete, remove, reset, clear, logout, cancel, discard, submit)
+    - Navigation links (`<a href>`)
+    - Form submit buttons (`type="submit"`)
+
+- **Excluded fill targets**: The formFiller will not fill:
+    - Password fields
+    - Hidden elements
+    - Disabled elements
+    - Inert elements
+
+- **Disabled species**: The following species are disabled by default in the conservative preset:
+    - `mohawk` (destructive clicker)
+    - `stripe` (pack leader with rapid micro-actions)
+    - `daffy` (chaotic input generator)
+
+You can override any of these exclusions by providing your own `canClick` or `canFillElement` predicates in the species configuration. The preset provides sensible defaults but is not a security sandbox — it is a heuristic filter to reduce accidental damage during testing.
+
+### Lifecycle Reliability
+
+futterman.js v3.5.0 introduces robust lifecycle management for the horde:
+
+- **Try/finally cleanup**: The `unleash()` method wraps strategy execution in a try/finally block, ensuring that cleanup functions (mogwai `cleanUp` methods, alert restoration) run on all paths — normal completion, explicit `stop()`, and rejection.
+
+- **Idempotent stop**: The `horde.stop()` method is safe to call before, during, and after `unleash()`. Repeated calls do not throw or double-invoke cleanup.
+
+- **Mogwai global restoration**: Each mogwai's `cleanUp` is invoked on failure paths, including the alert mogwai restoring `window.alert`, `window.confirm`, and `window.prompt` to their original implementations.
+
+- **Error preservation**: When a strategy rejects, the original rejection is preserved. Cleanup failures are reported separately and do not obscure the original error.
+
+### Seeded Repeatability
+
+For reproducible test runs, seed the randomizer using `futterman.Chance`:
+
+```js
+const horde = futterman.createHorde({
+    randomizer: new futterman.Chance('my-seed-123'),
+});
+horde.unleash();
+```
+
+The same seed will produce the exact same sequence of gremlin actions across runs. This is essential for debugging flaky tests and reproducing failures. The seed value is included in test failure diagnostics to aid diagnosis.
+
+### Package Validation
+
+The futterman.js package is validated before each release:
+
+- `npm run build` produces `dist/futterman.min.js` and its source map
+- The UMD bundle exposes `window.futterman` and does **not** expose `window.gremlins`
+- `npm pack` creates a tarball that installs cleanly in a consumer project
+- Entry points load correctly; package metadata is correct
+- No stale `gremlins` branding remains in the published package
+- The `LICENSE` file is included in the package
+
 ### Customizing The Logger
 
 By default, futterman.js logs all gremlin actions and mogwai observations in the console. If you prefer using an alternative logging method (for instance, storing gremlins activity in LocalStorage and sending it in Ajax once every 10 seconds), just provide a logger object with 4 methods (log, info, warn, and error) to the `logger()` method:
@@ -394,7 +469,7 @@ test('run futterman.js', async ({ page }) => {
 
 futterman.js is also available as a **bookmarklet**. Go to the [bookmarklet page](https://testudoq-org.github.io/futterman-js/), grab it, and unleash hordes on any web page.
 
-The bookmarklet lets you pick which species, mogwais, and strategies to include, then generates a `javascript:` bookmarklet you can drag to your bookmarks toolbar. Clicking it on any page loads the futterman.js bundle from the unpkg CDN (version-pinned to `futterman.js@3.0.0`) and unleashes the configured horde.
+The bookmarklet lets you pick which species, mogwais, and strategies to include, then generates a `javascript:` bookmarklet you can drag to your bookmarks toolbar. Clicking it on any page loads the futterman.js bundle from the unpkg CDN (version-pinned to `futterman.js@3.5.0`) and unleashes the configured horde.
 
 ## Examples
 

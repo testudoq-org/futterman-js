@@ -7,6 +7,7 @@ Fixes are applied to the latest `master`.
 
 | Version | Supported |
 | ------- | --------- |
+| 3.5.x   | yes       |
 | 3.0.x   | yes       |
 | 2.2.x   | yes       |
 | < 2.2   | no        |
@@ -23,7 +24,7 @@ documented mitigation within 30 days, depending on severity.
 ## Bookmarklet security considerations
 
 The `futterman.js` bookmarklet loads its bundle from the unpkg CDN
-(`https://unpkg.com/futterman.js@3.0.0/dist/futterman.min.js`). It may not work
+(`https://unpkg.com/futterman.js@3.5.0/dist/futterman.min.js`). It may not work
 on sites with restrictive `script-src` Content Security Policy headers, and no
 attempt is made to bypass such policies. Subresource Integrity (SRI) is not used;
 the version pin is the baseline supply-chain protection. If the CDN is
@@ -64,3 +65,19 @@ running gremlins against a real (non-test) page.
   `window.alert`/`confirm`/`prompt` for the duration of an attack, suppressing
   real browser dialogs. The originals are restored by `alertMogwai.cleanUp()`
   (SPEC-SEC-04).
+
+## Conservative Safety Preset Limitations
+
+The conservative safety preset (enabled via `preset: 'conservative'` in the horde configuration) is a **heuristic filter**, not a security sandbox. It reduces the risk of accidental destructive actions during testing but does not provide security guarantees:
+
+- **Heuristic-based exclusions**: The preset excludes targets based on element attributes (type, disabled, hidden, inert) and text content matching destructive patterns. It cannot detect all possible destructive actions, especially custom application logic.
+
+- **No sandbox isolation**: The preset does not isolate the test from the application. Gremlins still run in the same JavaScript context and can access all globals, DOM APIs, and application state.
+
+- **Bypassable by design**: Users can override any exclusion by providing custom `canClick` or `canFillElement` predicates. The preset is opt-in and configurable, not enforced.
+
+- **Not a substitute for test environments**: Do not run futterman.js (with or without the conservative preset) against production applications or pages with real user data. Use dedicated test/staging environments.
+
+- **Mohawk, Stripe, Daffy disabled**: These species are disabled by default in the conservative preset because they are designed for aggressive testing. They can be re-enabled explicitly if needed.
+
+See the [README](#conservative-safety-preset) for configuration details.

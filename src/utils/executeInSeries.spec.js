@@ -16,7 +16,7 @@ describe('executeInSeries', () => {
         expect(callable).toHaveBeenLastCalledWith(...args);
     });
 
-    it('should throw an error and stop executing if an error occur', async () => {
+    it('should throw an error but continue executing remaining callables', async () => {
         const promise = jest.fn(() => new Promise((resolve) => resolve()));
         const rejectPromise = jest.fn(() => new Promise((_, reject) => reject('test reject')));
         const callables = [promise, rejectPromise, promise];
@@ -24,7 +24,7 @@ describe('executeInSeries', () => {
 
         await expect(executeInSeries(callables, args)).rejects.toEqual('test reject');
 
-        expect(promise).toHaveBeenCalledTimes(1);
+        expect(promise).toHaveBeenCalledTimes(2);
         expect(promise).toHaveBeenLastCalledWith(...args);
 
         expect(rejectPromise).toHaveBeenCalledTimes(1);

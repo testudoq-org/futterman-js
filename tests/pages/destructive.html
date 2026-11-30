@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+    <head>
+        <script src="/dist/futterman.min.js"></script>
+    </head>
+    <body>
+        <div id="log"></div>
+        <input type="text" id="safe-text" />
+        <input type="password" id="pw" data-action="password" />
+        <input type="hidden" id="hidden" data-action="hidden" />
+        <button id="delete" data-action="delete">Delete</button>
+        <button id="submit" data-action="submit">Submit</button>
+        <button id="reset" data-action="reset">Reset</button>
+        <button id="cancel" data-action="cancel">Cancel</button>
+        <button id="discard" data-action="discard">Discard</button>
+        <button id="clear" data-action="clear">Clear</button>
+        <a href="/logout" id="logout" data-action="logout">Logout</a>
+        <button disabled id="disabled" data-action="disabled">Disabled</button>
+        <div inert id="inert" data-action="inert">Inert region</div>
+        <button type="button" id="safe" data-action="safe">Safe</button>
+        <div id="sentinel">not clicked</div>
+        <button id="sentinel-button" onclick="document.getElementById('sentinel').textContent = 'OK'">sentinel</button>
+        <script>
+            document.querySelectorAll('[data-action]').forEach((el) => {
+                el.addEventListener('click', () => {
+                    const log = document.getElementById('log');
+                    const entry = document.createElement('div');
+                    entry.textContent = el.getAttribute('data-action');
+                    log.appendChild(entry);
+                });
+            });
+        </script>
+    </body>
+</html>
