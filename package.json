@@ -18,12 +18,16 @@
         "clear": "rimraf dist",
         "release": "standard-version",
         "deploy-gh-pages": "gh-pages --dist bookmarklet",
+        "predeploy": "npm run check:bookmarklet-version",
         "doctoc": "doctoc README.md",
         "playwright:open": "playwright test --ui",
         "playwright:run": "playwright test",
         "crap": "crap4js",
         "dry": "dry4js src",
-        "ratchet:coverage": "node scripts/coverage-ratchet.js"
+        "ratchet:coverage": "node scripts/coverage-ratchet.js",
+        "preversion": "npm run check:bookmarklet-version",
+        "version": "node scripts/bump-bookmarklet-version.js",
+        "check:bookmarklet-version": "node scripts/check-bookmarklet-version.js"
     },
     "repository": {
         "type": "git",
@@ -92,6 +96,12 @@
         "*.js": "eslint",
         "*.{js,json,md}": "prettier --write",
         "README.md": "npm run doctoc"
+    },
+    "standard-version": {
+        "commitAll": true,
+        "scripts": {
+            "postbump": "node scripts/bump-bookmarklet-version.js"
+        }
     },
     "commitlint": {
         "extends": [

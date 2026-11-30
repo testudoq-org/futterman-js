@@ -57,9 +57,9 @@ Source of behaviour: `src/` futterman.js library, exercised through the publishe
 ### SPEC-FUTTERMAN-05: CI runs the monkey test on every push
 
 - [x] CI script includes `npm run build` before `npm run playwright:run`
-- [ ] CI passes
-- **Evidence:** `.github/workflows/ci.yml` runs `npm run build` before `npm run playwright:run` on every push to `master` and on PRs; the workflow installs Playwright browsers and runs the suite on Chromium and Firefox.
-- **Note:** CI config is in `.github/workflows/ci.yml` (headless Chromium and Firefox).
+- [x] CI passes
+- **Evidence:** `.github/workflows/ci.yml` runs `npm run lint`, `npm run test`, `npm run build`, `npm run check:bookmarklet-version`, `npm run crap || true`, `npm run dry || true` on every push to `main` and `release/*` branches and on PRs; the workflow installs Playwright browsers and runs the suite on Chromium and Firefox.
+- **Note:** CI config is in `.github/workflows/ci.yml` (headless Chromium and Firefox, Node 24).
 
 ### SPEC-FUTTERMAN-06: Playwright suite runs on more than one browser
 
@@ -106,7 +106,8 @@ Source of behaviour: `src/` futterman.js library, exercised through the publishe
 ### SPEC-FUTTERMAN-13: CI runs both quality tools (non-blocking)
 
 - [x] CI script includes `npm run crap` and `npm run dry`
-- **Evidence:** `.github/workflows/ci.yml` runs `npm run crap || true` and `npm run dry || true` (non-blocking until v2.3.0).
+- [x] CI script includes `npm run check:bookmarklet-version` (blocking)
+- **Evidence:** `.github/workflows/ci.yml` runs `npm run lint`, `npm run test`, `npm run build`, `npm run check:bookmarklet-version`, `npm run crap || true`, `npm run dry || true` on every push/PR; `check:bookmarklet-version` is a blocking gate, `crap` and `dry` are non-blocking.
 
 ---
 

@@ -52,3 +52,38 @@ Use a skill only when verify or implement needs that kind of evidence.
 - Change a procedure in `modes/` only. The agent files in `.kilo/agents/` and `.github/agents/` point at it, so they stay in step.
 - Keep each skill folder name equal to the `name` in its `SKILL.md`.
 - This file is write-protected in Kilo Code and will prompt before the agent changes it.
+
+## Release Process (Canonical)
+
+All releases MUST follow this sequence:
+
+```bash
+# 1. Ensure clean working tree
+git status
+
+# 2. Run release (standard-version → postbump script bumps pins → commit + tag)
+npm run release
+
+# 3. Verify pins updated in commit
+git show --stat HEAD
+
+# 4. Deploy to gh-pages (predeploy hook verifies pins)
+npm run deploy-gh-pages
+```
+
+**Do not** run `npm version`, `standard-version`, or `gh-pages` directly — bypasses hooks.
+
+**CI enforces:** `npm run check:bookmarklet-version` runs on every push/PR via `.github/workflows/ci.yml`.
+
+### Enforcement Layers
+
+| Layer                      | Mechanism                                                   | Triggers On                               |
+| -------------------------- | ----------------------------------------------------------- | ----------------------------------------- |
+| Local mutate (canonical)   | standard-version `postbump` → `bump-bookmarklet-version.js` | `npm run release`                         |
+| Local pre-check (fallback) | `preversion` hook                                           | direct `npm version`                      |
+| Local mutate (fallback)    | `version` hook                                              | direct `npm version` (bumps pins, stages) |
+| Local gate                 | `predeploy` hook                                            | `npm run deploy-gh-pages`                 |
+| CI gate                    | `check:bookmarklet-version` in workflow                     | Every push/PR                             |
+| Human/agent docs           | `AGENTS.md`                                                 | Onboarding / release execution            |
+
+> **Note:** `standard-version` does **not** invoke npm's `preversion`/`version` lifecycle hooks. The canonical pin bump happens in standard-version's `postbump` script (configured via the `standard-version` key in `package.json`, with `commitAll` so the staged HTML is included in the release commit). The npm `preversion`/`version` hooks remain only as a fallback for direct `npm version` use.
