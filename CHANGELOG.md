@@ -1,10 +1,21 @@
 # Changelog
 
-> This repository is `futterman.js`, an independent fork of marmelab/gremlins.js and is not an MV3 application.
-
-**Provenance:** futterman.js is an independent fork of marmelab/gremlins.js. It retains the original MIT license and attribution to the original authors. Releases prior to 2.2.1 are upstream marmelab/gremlins.js releases; releases from 2.2.1 onward are independent futterman.js releases. This project is independently maintained and is not affiliated with or endorsed by marmelab.
-
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+## [3.5.0](https://github.com/testudoq-org/futterman-js/compare/v2.2.1...v3.5.0) (2026-11-30)
+
+### Features
+
+- add conservative safety preset ([a325128](https://github.com/testudoq-org/futterman-js/commit/a325128be5db15dc4d254546db7046567f828aa9))
+- add core function descriptions to bookmarklet species picker ([28b3d0e](https://github.com/testudoq-org/futterman-js/commit/28b3d0ed9f44d9d6c5df06f26db49257964bac89))
+- add quality ratchet, CI workflow, and COV-05/06/07 coverage tests ([f4be171](https://github.com/testudoq-org/futterman-js/commit/f4be1710c2c2d06b60dd7f4dd3097dff59317b40))
+- complete 3.0.0 follow-up (edge tests, e2e, bookmarklet, v3.0.0) ([6b4c9d5](https://github.com/testudoq-org/futterman-js/commit/6b4c9d565fd76c8b54915fd50da9d14f70f8db6f))
+- scaffold 3.0.0 species (stripe, mohawk, electric, daffy) ([d8dd659](https://github.com/testudoq-org/futterman-js/commit/d8dd6592d9ca4986c8d5d571540668e8bdcab5fe))
+
+### Bug Fixes
+
+- address review feedback on 3.0.0 species (electric canFire, docs, daffy Event) ([3df66d3](https://github.com/testudoq-org/futterman-js/commit/3df66d3f750f3c20a79ac7add8b488ff7684bd7e))
+- resolve eslint peer conflict and refresh lockfile for CI ([2fa90e1](https://github.com/testudoq-org/futterman-js/commit/2fa90e148c4a8b9dc04fd08fb9bba08a126cafce))
 
 ## [3.0.0](https://github.com/testudoq-org/futterman-js/compare/v2.2.1...v3.0.0) (2026-11-29)
 
